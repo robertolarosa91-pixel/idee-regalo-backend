@@ -5,6 +5,8 @@ import { after, beforeEach, test } from "node:test";
 
 process.env.PORT = "0";
 process.env.GEMINI_API_KEY = "chiave-finta";
+process.env.GEMINI_MODEL = "modello-principale";
+process.env.GEMINI_BACKUP_MODEL = "modello-di-riserva";
 const { server } = await import("../server.js");
 if (!server.listening) await new Promise((resolve) => server.once("listening", resolve));
 const ADDRESS = `http://127.0.0.1:${server.address().port}`;
@@ -88,7 +90,7 @@ test("la 1.3 riceve 10 idee con i campi che conosce", async () => {
 test("la domanda contiene i dati, senza emoji, e la chiave non finisce nell'indirizzo", async () => {
   await ask(form({ age: "61 anni", gender: "f", exclude: ["Set di spezie"] }));
   const [call] = calls;
-  assert.match(call.url, /models\/gemini-3\.5-flash-lite:generateContent$/);
+  assert.match(call.url, /models\/modello-principale:generateContent$/);
   assert.equal(call.headers["x-goog-api-key"], "chiave-finta");
   const question = questionOf(call);
   for (const part of ["Compleanno", "Genitore", "donna", "61", "Gourmet", "cucina, giardinaggio", "utile", "da 20 a 50 euro", "Set di spezie"]) {
@@ -155,8 +157,8 @@ test("se il primo modello non risponde bene si passa a quello di riserva", async
     const { status, body, headers } = await ask(form());
     assert.equal(status, 200, problem);
     assert.equal(body.gifts.length, 10, problem);
-    assert.match(calls[1].url, /models\/gemini-helium:/, problem);
-    assert.match(headers.get("server-timing"), /gemini-helium: 10 idee/, problem);
+    assert.match(calls[1].url, /models\/modello-di-riserva:/, problem);
+    assert.match(headers.get("server-timing"), /modello-di-riserva: 10 idee/, problem);
   }
 });
 
@@ -220,7 +222,7 @@ test("pagine pubbliche, origine dell'app e indirizzi sbagliati", async () => {
   const home = await fetch(`${ADDRESS}/`, { headers: { Origin: "https://localhost" } });
   assert.equal(home.headers.get("access-control-allow-origin"), "https://localhost");
   assert.equal(home.headers.get("x-powered-by"), null);
-  assert.equal((await home.json()).model, "gemini-3.5-flash-lite");
+  assert.equal((await home.json()).model, "modello-principale");
 
   const stranger = await fetch(`${ADDRESS}/`, { headers: { Origin: "https://esempio.it" } });
   assert.equal(stranger.headers.get("access-control-allow-origin"), null);

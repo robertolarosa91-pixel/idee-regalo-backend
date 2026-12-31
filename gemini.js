@@ -3,9 +3,9 @@
 import { RULES, SCHEMA, buildQuestion, pickGifts } from "./gifts.js";
 
 const API = "https://generativelanguage.googleapis.com/v1beta/models";
-export const MODEL = process.env.GEMINI_MODEL || "gemini-3.5-flash-lite";
-const BACKUP_MODEL = process.env.GEMINI_BACKUP_MODEL || "gemini-helium";
-const THINKING = process.env.GEMINI_THINKING || "MEDIUM";
+export const MODEL = process.env.GEMINI_MODEL || "gemini-helium";
+const BACKUP_MODEL = process.env.GEMINI_BACKUP_MODEL || "gemini-3.5-flash-lite";
+const THINKING = process.env.GEMINI_THINKING || "LOW";
 
 // L'app aspetta 90 secondi in tutto, compreso il risveglio del server.
 const TIMEOUT_MS = 28_000;
