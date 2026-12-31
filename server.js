@@ -85,8 +85,8 @@ app.post("/generate-gifts", visitorLimit, async (request, response) => {
   }
   try {
     const { answer, fromCache } = rememberedAnswer(wanted);
-    const { gifts, source } = await answer;
-    response.set("Server-Timing", `gemini;desc="${source}"`).json({ gifts, fromCache });
+    const { gifts, report } = await answer;
+    response.set("Server-Timing", `gemini;desc="${report}"`).json({ gifts, fromCache });
   } catch (error) {
     console.error("Nessuna risposta:", error.message);
     response.status(503).json({ error: "Gemini non risponde in questo momento. Riprova tra qualche secondo." });

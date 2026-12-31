@@ -3,9 +3,9 @@
 import { RULES, SCHEMA, buildQuestion, pickGifts } from "./gifts.js";
 
 const API = "https://generativelanguage.googleapis.com/v1beta/models";
-export const MODEL = process.env.GEMINI_MODEL || "gemini-3.6-flash";
+export const MODEL = process.env.GEMINI_MODEL || "gemini-3.1-flash-lite";
 const BACKUP_MODEL = process.env.GEMINI_BACKUP_MODEL || "gemini-3.5-flash-lite";
-const THINKING = process.env.GEMINI_THINKING || "MINIMAL";
+const THINKING = process.env.GEMINI_THINKING || "MEDIUM";
 
 // L'app aspetta 90 secondi in tutto, compreso il risveglio del server.
 const TIMEOUT_MS = 28_000;
@@ -43,24 +43,33 @@ async function askGemini(model, question) {
   return { ideas: JSON.parse(answer).ideas, tokens: body.usageMetadata?.totalTokenCount };
 }
 
-// Restituisce le idee e chi le ha create, per poter controllare da fuori tempi e consumi.
+// Il motivo in breve, senza i dettagli dell'account che Google mette nei messaggi.
+function shortReason(error) {
+  if (error.name === "TimeoutError") return "tempo scaduto";
+  return error.message.match(/^errore \d+/)?.[0] || "risposta non valida";
+}
+
+// Restituisce le idee e il resoconto dei tentativi, per poter controllare da fuori tempi e consumi.
 export async function findGifts(request) {
   const question = buildQuestion(request);
-  let best = { gifts: [] };
+  const attempts = [];
+  let best = [];
   for (const model of [MODEL, BACKUP_MODEL]) {
     const started = Date.now();
     try {
       const { ideas, tokens } = await askGemini(model, question);
       const gifts = pickGifts(ideas, request);
-      // Nei registri non finisce niente di quello che ha scritto l'utente.
-      const source = `${model}: ${gifts.length} idee buone su ${ideas?.length}, ${Date.now() - started} ms, ${tokens} token`;
-      console.log(source);
-      if (gifts.length > best.gifts.length) best = { gifts, source };
-      if (best.gifts.length >= ENOUGH_GIFTS) return best;
+      attempts.push(`${model}: ${gifts.length} idee buone su ${ideas?.length}, ${Date.now() - started} ms, ${tokens} token`);
+      if (gifts.length > best.length) best = gifts;
+      if (best.length >= ENOUGH_GIFTS) break;
     } catch (error) {
+      attempts.push(`${model}: ${shortReason(error)}, ${Date.now() - started} ms`);
       console.error(`${model}: ${error.message}`);
     }
   }
-  if (best.gifts.length === 0) throw new Error("nessuna idea utilizzabile");
-  return best;
+  const report = attempts.join("; ");
+  // Nei registri non finisce niente di quello che ha scritto l'utente.
+  console.log(report);
+  if (best.length === 0) throw new Error(`nessuna idea utilizzabile (${report})`);
+  return { gifts: best, report };
 }

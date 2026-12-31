@@ -158,7 +158,7 @@ test("se il primo modello non risponde bene si passa a quello di riserva", async
     assert.equal(status, 200, problem);
     assert.equal(body.gifts.length, 10, problem);
     assert.match(calls[1].url, /models\/modello-di-riserva:/, problem);
-    assert.match(headers.get("server-timing"), /modello-di-riserva: 10 idee/, problem);
+    assert.match(headers.get("server-timing"), /modello-principale: .+; modello-di-riserva: 10 idee/, problem);
   }
 });
 
