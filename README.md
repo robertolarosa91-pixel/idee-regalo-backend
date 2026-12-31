@@ -15,9 +15,9 @@ Riceve il questionario dall'app Android e risponde con 10 idee regalo create da 
 | Nome | A cosa serve | Se manca |
 | --- | --- | --- |
 | `GEMINI_API_KEY` | chiave di Gemini | obbligatoria |
-| `GEMINI_MODEL` | modello principale | `gemini-3.5-flash-lite` |
-| `GEMINI_BACKUP_MODEL` | modello usato se il primo non risponde | `gemini-3.6-flash` |
-| `GEMINI_THINKING` | quanto ragiona prima di rispondere: `MINIMAL`, `LOW`, `MEDIUM`, `HIGH` | `MEDIUM` |
+| `GEMINI_MODEL` | modello principale | `gemini-3.6-flash` |
+| `GEMINI_BACKUP_MODEL` | modello usato se il primo non risponde | `gemini-3.5-flash-lite` |
+| `GEMINI_THINKING` | quanto ragiona prima di rispondere: `MINIMAL`, `LOW`, `MEDIUM`, `HIGH` | `MINIMAL` |
 | `MAX_DAILY_REQUESTS` | domande a Gemini al giorno, per controllare la spesa | `500` |
 
 La chiave va scritta solo su Render, mai nei file: questo progetto è pubblico.
