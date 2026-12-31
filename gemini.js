@@ -5,7 +5,7 @@ import { RULES, SCHEMA, buildQuestion, pickGifts } from "./gifts.js";
 const API = "https://generativelanguage.googleapis.com/v1beta/models";
 export const MODEL = process.env.GEMINI_MODEL || "gemini-3.5-flash-lite";
 const BACKUP_MODEL = process.env.GEMINI_BACKUP_MODEL || "gemini-helium";
-const THINKING = process.env.GEMINI_THINKING || "LOW";
+const THINKING = process.env.GEMINI_THINKING || "MEDIUM";
 
 // L'app aspetta 90 secondi in tutto, compreso il risveglio del server.
 const TIMEOUT_MS = 28_000;
@@ -43,22 +43,24 @@ async function askGemini(model, question) {
   return { ideas: JSON.parse(answer).ideas, tokens: body.usageMetadata?.totalTokenCount };
 }
 
+// Restituisce le idee e chi le ha create, per poter controllare da fuori tempi e consumi.
 export async function findGifts(request) {
   const question = buildQuestion(request);
-  let best = [];
+  let best = { gifts: [] };
   for (const model of [MODEL, BACKUP_MODEL]) {
     const started = Date.now();
     try {
       const { ideas, tokens } = await askGemini(model, question);
       const gifts = pickGifts(ideas, request);
       // Nei registri non finisce niente di quello che ha scritto l'utente.
-      console.log(`${model}: ${gifts.length} idee buone su ${ideas?.length}, ${Date.now() - started} ms, ${tokens} token`);
-      if (gifts.length > best.length) best = gifts;
-      if (best.length >= ENOUGH_GIFTS) return best;
+      const source = `${model}: ${gifts.length} idee buone su ${ideas?.length}, ${Date.now() - started} ms, ${tokens} token`;
+      console.log(source);
+      if (gifts.length > best.gifts.length) best = { gifts, source };
+      if (best.gifts.length >= ENOUGH_GIFTS) return best;
     } catch (error) {
       console.error(`${model}: ${error.message}`);
     }
   }
-  if (best.length === 0) throw new Error("nessuna idea utilizzabile");
+  if (best.gifts.length === 0) throw new Error("nessuna idea utilizzabile");
   return best;
 }

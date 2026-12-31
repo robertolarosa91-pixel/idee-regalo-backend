@@ -100,7 +100,7 @@ test("la domanda contiene i dati, senza emoji, e la chiave non finisce nell'indi
 test("ogni budget viene capito e gli altri prezzi vengono scartati", async () => {
   const cases = [
     ["💸 Fino a €20", "al massimo 20 euro", [10, 18], [18, 30]],
-    ["💰 €50–€100", "da 50 a 100 euro", [60, 90], [15, 25]],
+    ["💰 €50–€100", "da 50 a 100 euro", [45, 55], [35, 45]],
     ["🏆 €500–€1000", "da 500 a 1000 euro", [600, 900], [1100, 1500]],
     ["🚀 Oltre €1000", "più di 1000 euro", [1200, 1500], [300, 400]]
   ];
@@ -152,10 +152,11 @@ test("se il primo modello non risponde bene si passa a quello di riserva", async
   for (const [problem, bad] of Object.entries(problems)) {
     calls = [];
     gemini = (call, count) => (count === 1 ? bad() : good());
-    const { status, body } = await ask(form());
+    const { status, body, headers } = await ask(form());
     assert.equal(status, 200, problem);
     assert.equal(body.gifts.length, 10, problem);
     assert.match(calls[1].url, /models\/gemini-helium:/, problem);
+    assert.match(headers.get("server-timing"), /gemini-helium: 10 idee/, problem);
   }
 });
 

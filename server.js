@@ -10,7 +10,8 @@ import { MODEL, findGifts } from "./gemini.js";
 import { readRequest } from "./gifts.js";
 
 const PORT = process.env.PORT ?? 3000;
-const VERSION = "2.0.0";
+// Render scrive qui il codice della modifica pubblicata: si confronta con quello su GitHub.
+const VERSION = (process.env.RENDER_GIT_COMMIT || "locale").slice(0, 7);
 
 const app = express();
 app.disable("x-powered-by");
@@ -62,18 +63,18 @@ const KEEP_MS = 60 * 60_000;
 const MAX_ANSWERS = 200;
 const answers = new Map();
 
-function rememberedGifts(wanted) {
+function rememberedAnswer(wanted) {
   const key = createHash("sha256").update(JSON.stringify(wanted)).digest("hex");
   const known = answers.get(key);
-  if (known && Date.now() - known.at < KEEP_MS) return { gifts: known.gifts, fromCache: true };
+  if (known && Date.now() - known.at < KEEP_MS) return { answer: known.answer, fromCache: true };
 
   countQuestion();
-  const gifts = findGifts(wanted);
+  const answer = findGifts(wanted);
   answers.delete(key);
-  answers.set(key, { at: Date.now(), gifts });
-  gifts.catch(() => answers.delete(key));
+  answers.set(key, { at: Date.now(), answer });
+  answer.catch(() => answers.delete(key));
   if (answers.size > MAX_ANSWERS) answers.delete(answers.keys().next().value);
-  return { gifts, fromCache: false };
+  return { answer, fromCache: false };
 }
 
 app.post("/generate-gifts", visitorLimit, async (request, response) => {
@@ -83,8 +84,9 @@ app.post("/generate-gifts", visitorLimit, async (request, response) => {
     return;
   }
   try {
-    const { gifts, fromCache } = rememberedGifts(wanted);
-    response.json({ gifts: await gifts, fromCache });
+    const { answer, fromCache } = rememberedAnswer(wanted);
+    const { gifts, source } = await answer;
+    response.set("Server-Timing", `gemini;desc="${source}"`).json({ gifts, fromCache });
   } catch (error) {
     console.error("Nessuna risposta:", error.message);
     response.status(503).json({ error: "Gemini non risponde in questo momento. Riprova tra qualche secondo." });
