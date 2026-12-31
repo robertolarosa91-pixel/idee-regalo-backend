@@ -1,17 +1,16 @@
-// Server di Idee Regalo: riceve il questionario dall'app e risponde con 10 idee.
+// Server di Idee Regalo per chi usa ancora l'app 1.3: riceve il questionario e risponde con 10 idee.
+// Dalla versione 1.4 l'app sceglie le idee da sola, con lo stesso motore che si trova in src/.
 
-import "dotenv/config";
 import { createHash } from "node:crypto";
 import { fileURLToPath } from "node:url";
 import cors from "cors";
 import express from "express";
-import { ipKeyGenerator, rateLimit } from "express-rate-limit";
-import { MODEL, findGifts } from "./gemini.js";
-import { readRequest } from "./gifts.js";
+import { suggestGifts } from "./src/lib/engine.js";
 
 const PORT = process.env.PORT ?? 3000;
 // Render scrive qui il codice della modifica pubblicata: si confronta con quello su GitHub.
 const VERSION = (process.env.RENDER_GIT_COMMIT || "locale").slice(0, 7);
+const MAX_ROUNDS = 20;
 
 const app = express();
 app.disable("x-powered-by");
@@ -21,76 +20,78 @@ const PUBLIC = fileURLToPath(new URL("public", import.meta.url));
 app.use(express.static(PUBLIC));
 app.get("/delete-account", (request, response) => response.sendFile("delete-account.html", { root: PUBLIC }));
 
-// L'app Android si presenta come https://localhost, "npm run dev" come http://localhost:5173.
-app.use(cors({ origin: ["https://localhost", "http://localhost:5173"], maxAge: 86_400 }));
+// L'app Android si presenta come https://localhost.
+app.use(cors({ origin: "https://localhost", maxAge: 86_400 }));
 app.use(express.json({ limit: "20kb" }));
 
 app.get("/", (request, response) => {
-  response.json({ ok: true, message: "Idee Regalo backend attivo", model: MODEL, version: VERSION });
+  response.json({ ok: true, message: "Idee Regalo backend attivo", version: VERSION });
 });
-
-// ── Protezioni ───────────────────────────────────────────────────────────────
-
-// Cloudflare, davanti a Render, scrive qui l'indirizzo vero di chi chiama.
-const visitorLimit = rateLimit({
-  windowMs: 10 * 60_000,
-  limit: 20,
-  standardHeaders: "draft-8",
-  legacyHeaders: false,
-  keyGenerator: (request) => ipKeyGenerator(request.get("cf-connecting-ip") || request.ip),
-  handler: (request, response) => {
-    response.status(429).json({ error: "Hai chiesto molte idee in poco tempo. Riprova tra qualche minuto." });
-  }
-});
-
-// Tetto alle domande fatte a Gemini in un giorno, per non avere sorprese sui costi.
-const questions = { day: "", count: 0 };
-
-function countQuestion() {
-  const day = new Date().toISOString().slice(0, 10);
-  if (questions.day !== day) Object.assign(questions, { day, count: 0 });
-  if (questions.count >= Number(process.env.MAX_DAILY_REQUESTS || 500)) {
-    throw new Error("raggiunto il numero massimo di domande per oggi");
-  }
-  questions.count += 1;
-}
 
 // ── Idee ─────────────────────────────────────────────────────────────────────
 
-// Per un'ora la stessa richiesta riceve la stessa risposta: chi riprova dopo
-// un'attesa troppo lunga trova le idee già pronte.
-const KEEP_MS = 60 * 60_000;
-const MAX_ANSWERS = 200;
-const answers = new Map();
+const text = (value, maxLength) => (["string", "number"].includes(typeof value) ? String(value).slice(0, maxLength) : "");
 
-function rememberedAnswer(wanted) {
-  const key = createHash("sha256").update(JSON.stringify(wanted)).digest("hex");
-  const known = answers.get(key);
-  if (known && Date.now() - known.at < KEEP_MS) return { answer: known.answer, fromCache: true };
-
-  countQuestion();
-  const answer = findGifts(wanted);
-  answers.delete(key);
-  answers.set(key, { at: Date.now(), answer });
-  answer.catch(() => answers.delete(key));
-  if (answers.size > MAX_ANSWERS) answers.delete(answers.keys().next().value);
-  return { answer, fromCache: false };
+function readForm(body) {
+  const data = body && typeof body === "object" ? body : {};
+  const form = {
+    occasion: text(data.occasion, 60),
+    customOccasion: text(data.customOccasion, 120),
+    relationship: text(data.relationship, 60),
+    age: text(data.age, 10),
+    personality: (Array.isArray(data.personality) ? data.personality : []).slice(0, 8).map((item) => text(item, 40)),
+    hobbies: text(data.hobbies, 300),
+    giftType: text(data.giftType, 40),
+    budget: text(data.budget, 40)
+  };
+  return form.occasion || form.relationship || form.hobbies ? form : null;
 }
 
-app.post("/generate-gifts", visitorLimit, async (request, response) => {
-  const wanted = readRequest(request.body);
-  if (!wanted) {
+// Numeri "a caso" sempre uguali per la stessa richiesta: servono a ricostruire le idee già mostrate.
+function repeatableRandom(form) {
+  const day = new Date().toISOString().slice(0, 10);
+  let seed = createHash("sha256").update(day + JSON.stringify(form)).digest().readInt32LE();
+  return () => {
+    seed = (seed + 0x6d2b79f5) | 0;
+    let value = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+    value = (value + Math.imul(value ^ (value >>> 7), 61 | value)) ^ value;
+    return ((value ^ (value >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+// La 1.3 non dice quali idee ha già mostrato, solo quante volte ne ha chieste altre.
+function giftsForRound(form, round) {
+  const random = repeatableRandom(form);
+  let seen = [];
+  let gifts = suggestGifts(form, { random });
+  for (let count = 0; count < round && gifts.length > 0; count += 1) {
+    seen = [...seen, ...gifts.map(({ name }) => name)];
+    const more = suggestGifts(form, { seen, random });
+    if (more.length === 0) seen = [];
+    gifts = more.length > 0 ? more : suggestGifts(form, { random });
+  }
+  return gifts;
+}
+
+app.post("/generate-gifts", (request, response) => {
+  const form = readForm(request.body);
+  if (!form) {
     response.status(400).json({ error: "Mancano i dati della persona. Compila il questionario e riprova." });
     return;
   }
-  try {
-    const { answer, fromCache } = rememberedAnswer(wanted);
-    const { gifts, report } = await answer;
-    response.set("Server-Timing", `gemini;desc="${report}"`).json({ gifts, fromCache });
-  } catch (error) {
-    console.error("Nessuna risposta:", error.message);
-    response.status(503).json({ error: "Gemini non risponde in questo momento. Riprova tra qualche secondo." });
+  const round = Math.min(Math.max(Number.parseInt(request.body.refreshKey, 10) || 0, 0), MAX_ROUNDS);
+  const gifts = giftsForRound(form, round).map(({ name, description, reason, price, category, searchQuery }) => ({
+    name,
+    description: reason ? `${description} ${reason}.` : description,
+    price,
+    category,
+    searchQuery
+  }));
+  if (gifts.length === 0) {
+    response.status(404).json({ error: "Non ho idee per queste scelte. Prova a cambiare budget o tipo di regalo." });
+    return;
   }
+  response.json({ gifts, fromCache: false });
 });
 
 // ── Errori ───────────────────────────────────────────────────────────────────
@@ -108,6 +109,5 @@ app.use((error, request, response, next) => {
 });
 
 export const server = app.listen(PORT, () => {
-  console.log(`Server attivo sulla porta ${server.address().port}, modello ${MODEL}`);
-  if (!process.env.GEMINI_API_KEY) console.error("Manca GEMINI_API_KEY: senza la chiave non arrivano idee.");
+  console.log(`Server attivo sulla porta ${server.address().port}`);
 });
