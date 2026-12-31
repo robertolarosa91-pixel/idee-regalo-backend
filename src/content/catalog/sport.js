@@ -236,7 +236,7 @@ Asciugamani in microfibra per lo sport | Leggeri, si asciugano in fretta. | 10-3
 Videocamera per lo sport | Per rivedere discese, tuffi e partite. | 80-450 | action camera 4k | 10-65 originale +tecnologia +fotografia +viaggi +bici +neve +mare +ragazzi
 Biografia di un grande campione | Allenamenti, sconfitte e rivincite raccontate da vicino. | 12-28 | biografia sportivo campione libro | 12+ +lettura
 Felpa tecnica con cappuccio | Per il riscaldamento e per il divano. | 30-90 | felpa sportiva cappuccio | 10-65
-Cuffie a conduzione ossea | Si sente la musica e anche quello che succede intorno. | 60-180 | cuffie conduzione ossea | 14+ utile +corsa +bici +tecnologia +musica
+Cuffie a conduzione ossea | Si sente la musica e anche quello che succede intorno. | 60-180 | cuffie conduzione ossea | 14-70 utile +corsa +bici +tecnologia +musica
 Bocce in resina | Per le sfide in spiaggia, al parco o al circolo. | 20-90 | set bocce resina | 6+ nonni divertente +giochi
 Corda elastica da equilibrio | Un nastro tra due alberi e una sfida con se stessi. | 30-70 | slackline kit | 8-50 divertente +natura
 Skateboard o longboard | Per muoversi in città o imparare qualche trucco. | 35-180 | skateboard longboard | 8-40 divertente +ragazzi

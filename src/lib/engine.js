@@ -35,7 +35,9 @@ const POINTS = {
 const EXTRA_THEME = 0.5; // un argomento secondario vale meno di quello principale
 const SECOND_REASON = 0.3;
 const REPEATED_THEME = 3;
-const MAX_EXPERIENCES = 3; // quando non è stato chiesto un tipo preciso
+// Quando non è stato chiesto un tipo preciso: prima gli oggetti, poi qualche esperienza.
+const MAX_EXPERIENCES = 3;
+const EXPERIENCE_LATER = 5;
 
 // ── Parole ───────────────────────────────────────────────────────────────────
 
@@ -158,7 +160,7 @@ function readForm(form) {
     loved,
     avoided: interests.avoided,
     unknown: interests.unknown,
-    stems: interests.stems,
+    stems: interests.stems.filter(isRare),
     occasion,
     forTwo: occasion.forTwo,
     budget: readBudget(form.budget),
@@ -189,6 +191,11 @@ const isExperience = (idea) => idea.tags.includes("esperienza");
 const withWords = (idea) => ({ ...idea, words: plain(`${idea.name} ${idea.query}`).split(" ") });
 const CATALOG = IDEAS.map(withWords);
 
+// "Bocce" indica un'idea precisa, "cucina" compare in troppe per dire qualcosa in più dell'argomento.
+const RARE_WORD = 10;
+const mentions = (idea, stem) => idea.words.some((word) => word.startsWith(stem));
+const isRare = (stem) => CATALOG.filter((idea) => mentions(idea, stem)).length <= RARE_WORD;
+
 function isAllowed(idea, profile) {
   const { tags, theme, extra } = idea;
   if (THEMES[theme]?.closed && !profile.weights.has(theme) && !tags.includes("per-tutti")) return false;
@@ -216,7 +223,7 @@ function countPoints(idea, profile, price) {
 
   let points = matches[0] + matches.slice(1).reduce((sum, value) => sum + value * SECOND_REASON, 0);
   if (profile.style) points += idea.tags.includes(profile.style.tag) ? POINTS.tag : POINTS.wrongTag;
-  if (profile.stems.some((stem) => idea.words.some((word) => word.startsWith(stem)))) points += POINTS.exactWord;
+  if (profile.stems.some((stem) => mentions(idea, stem))) points += POINTS.exactWord;
   if (idea.tags.includes(profile.moment)) points += POINTS.moment;
   if (idea.tags.includes(profile.bond)) points += POINTS.bond;
   if (idea.tags.includes("romantico") && !profile.couple && profile.style?.tag !== "romantico") {
@@ -247,10 +254,9 @@ function pickVaried(candidates, profile, count) {
   let left = candidates;
   while (chosen.length < count && left.length > 0) {
     const experiences = chosen.filter(({ idea }) => isExperience(idea)).length;
+    const wait = experiences < MAX_EXPERIENCES ? EXPERIENCE_LATER : 100;
     const score = ({ idea, points }) =>
-      points -
-      REPEATED_THEME * (uses.get(idea.theme) ?? 0) -
-      (mixed && isExperience(idea) && experiences >= MAX_EXPERIENCES ? 100 : 0);
+      points - REPEATED_THEME * (uses.get(idea.theme) ?? 0) - (mixed && isExperience(idea) ? wait : 0);
     const best = left.reduce((top, candidate) => (score(candidate) > score(top) ? candidate : top));
     chosen.push(best);
     uses.set(best.idea.theme, (uses.get(best.idea.theme) ?? 0) + 1);

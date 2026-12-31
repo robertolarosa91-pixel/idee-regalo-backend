@@ -108,9 +108,9 @@ Ukulele per iniziare | Quattro corde e le prime canzoni in un pomeriggio. | 30-1
 Kalimba in legno | Suona bene anche chi non conosce la musica. | 15-45 | kalimba 17 tasti | originale +musica +relax per-tutti
 Chitarra acustica | Completa di custodia e accordatore. | 80-450 | chitarra acustica kit | +musica
 Tastiera o piano digitale | Con le cuffie si suona anche di notte. | 80-900 | pianoforte digitale tastiera | +musica
-Accessori per chitarra | Corde, plettri e capotasto in confezione regalo. | 12-40 | accessori chitarra set regalo | utile
+Accessori per il proprio strumento | Corde, custodia o leggio, secondo quello che si suona. | 12-40 | accessori strumento musicale | utile
 Supporto da parete per strumenti | Lo strumento a vista invita a suonare. | 12-40 | supporto parete chitarra | utile +casa
-Plettri personalizzati | Con nome o foto, in una scatolina. | 10-25 | plettri personalizzati | originale
+Portachiavi a forma di strumento | Chitarra, piano o batteria: piccolo e riconoscibile. | 8-22 | portachiavi strumento musicale | originale divertente
 Cuffie da studio | Suono fedele per suonare e registrare. | 40-200 | cuffie da studio monitor | utile +musica
 Microfono per registrare in casa | Per cantare, suonare o fare podcast. | 35-200 | microfono usb registrazione | 12+ +tecnologia +musica per-tutti
 Cajon | Una batteria in una scatola di legno. | 50-200 | cajon | originale +musica
