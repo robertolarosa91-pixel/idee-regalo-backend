@@ -47,8 +47,8 @@ Merenda in una pasticceria storica | Un vassoio di dolci e una cioccolata calda 
 
 @ vino 18+
 Decanter in cristallo | Fa respirare i rossi importanti e sta bene in tavola. | 25-90 | decanter cristallo vino | nozze
-Cavatappi elettrico con accessori | Apre la bottiglia in pochi secondi, senza rovinare il tappo. | 20-50 | cavatappi elettrico set | utile
-Cassetta di vini di una regione | Tre o sei bottiglie per conoscere un territorio alla volta. | 30-150 | cassetta vini degustazione regalo | collega per-tutti
+Cavatappi elettrico con accessori | Apre la bottiglia in pochi secondi, senza rovinare il tappo. | 20-50 | cavatappi elettrico set | utile papa
+Cassetta di vini di una regione | Tre o sei bottiglie per conoscere un territorio alla volta. | 30-150 | cassetta vini degustazione regalo | collega per-tutti papa
 Bottiglia dell'anno di nascita | Un vino che ha la stessa età di chi lo riceve. | 40-300 | vino annata di nascita regalo | 25+ originale compleanno
 Cantinetta per il vino | Tiene le bottiglie alla temperatura giusta tutto l'anno. | 130-700 | cantinetta vino refrigerata | 25+ utile
 Set di calici da degustazione | Forme diverse per rossi, bianchi e bollicine. | 25-120 | calici vino degustazione cristallo | utile nozze
@@ -62,8 +62,8 @@ Corso per conoscere il vino | Le prime lezioni da sommelier, tra teoria e assagg
 Weekend tra le vigne | Una notte in agriturismo con visita e cena in cantina. | 120-400 | weekend agriturismo degustazione vino | esperienza romantico +viaggi
 
 @ birra 18+
-Kit per fare la birra in casa | Malto, luppolo e fermentatore: dopo qualche settimana si brinda. | 30-120 | kit birra fatta in casa | originale divertente
-Selezione di birre artigianali | Stili e birrifici diversi, da assaggiare con calma. | 18-70 | confezione birre artigianali degustazione | collega
+Kit per fare la birra in casa | Malto, luppolo e fermentatore: dopo qualche settimana si brinda. | 30-120 | kit birra fatta in casa | originale divertente papa
+Selezione di birre artigianali | Stili e birrifici diversi, da assaggiare con calma. | 18-70 | confezione birre artigianali degustazione | collega papa
 Set di bicchieri da birra | Ogni stile nel bicchiere giusto, come nei birrifici. | 18-45 | set bicchieri birra degustazione | utile
 Spillatore di birra per casa | La birra fresca alla spina, anche durante la partita. | 100-400 | spillatore birra domestico | divertente +calcio
 Apribottiglie da parete in legno | Un magnete raccoglie i tappi da solo. | 15-30 | apribottiglie da parete magnete legno | divertente
@@ -100,7 +100,7 @@ Assaggi in una torrefazione | Come si degusta il caffè, spiegato da chi lo tost
 
 @ te 14+
 Cofanetto di tè dal mondo | Verdi, neri e bianchi da provare uno alla volta. | 12-45 | cofanetto tè degustazione regalo | collega
-Teiera giapponese in ghisa | Tiene il tè caldo a lungo e arreda il tavolo. | 25-70 | teiera ghisa giapponese | +casa
+Teiera giapponese in ghisa | Tiene il tè caldo a lungo e arreda il tavolo. | 25-70 | teiera ghisa giapponese | +casa mamma
 Tisane biologiche in barattolo | Miscele per la sera, con erbe intere. | 10-28 | tisane biologiche confezione regalo | mamma +relax
 Set per preparare il matcha | Ciotola, frullino in bambù e polvere di matcha. | 25-60 | set matcha completo frullino bambù | originale
 Bollitore a temperatura regolabile | Ogni tè vuole i suoi gradi: qui si scelgono con un tasto. | 35-110 | bollitore temperatura regolabile | utile +caffe

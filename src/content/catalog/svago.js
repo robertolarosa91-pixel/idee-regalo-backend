@@ -64,7 +64,7 @@ Caccia al tesoro in città | Indizi, monumenti e una squadra da guidare. | 8-35 
 
 @ costruzioni 8+
 Mattoncini per adulti | Monumenti, fiori o auto da esporre. | 30-250 | lego icons adulti | 14+ originale +casa
-Mazzo di fiori in mattoncini | Non appassisce e si monta in una sera. | 30-65 | lego fiori bouquet | 14+ originale romantico lei
+Mazzo di fiori in mattoncini | Non appassisce e si monta in una sera. | 30-65 | lego fiori bouquet | 14+ originale romantico lei valentino
 Kit di modellismo | Aereo, nave o auto da montare e dipingere. | 18-90 | kit modellismo | 10+ +auto
 Colori e attrezzi per modellisti | Pennelli sottili, pinze e vernici. | 16-60 | set attrezzi modellismo | 12+ utile
 Trenino elettrico | Locomotiva, binari e un paesaggio da inventare. | 60-300 | trenino elettrico set | nonni +collezioni
@@ -100,9 +100,9 @@ Lampada che fluttua | Resta sospesa a mezz'aria e sembra un trucco. | 35-130 | l
 Puzzle con una foto personale | Mille pezzi per ricomporre un ricordo. | 15-45 | puzzle personalizzato foto | 8+ originale nonni +giochi
 Libro con la sua storia | Racconta la vita di chi lo riceve, con nomi e foto. | 25-90 | libro personalizzato storia | originale romantico +lettura
 Ritratto in stile illustrato | Da una foto a un disegno d'autore. | 18-120 | ritratto illustrato personalizzato foto | originale +arte
-Scatola che si apre a fiore con le foto | Si toglie il coperchio e i ricordi saltano fuori. | 12-35 | explosion box foto | originale romantico
+Scatola che si apre a fiore con le foto | Si toglie il coperchio e i ricordi saltano fuori. | 12-35 | explosion box foto | originale romantico valentino
 Test sulle origini della famiglia | Un campione di saliva e si scopre da dove si viene. | 50-110 | test dna origini | 18+ originale genitori
-Rosa stabilizzata sotto vetro | Resta bella per anni, senz'acqua. | 20-70 | rosa stabilizzata cupola vetro | originale romantico lei mamma +casa
+Rosa stabilizzata sotto vetro | Resta bella per anni, senz'acqua. | 20-70 | rosa stabilizzata cupola vetro | originale romantico lei mamma +casa valentino
 Mappa stampata di un luogo importante | La strada di casa o quella di un incontro speciale. | 15-60 | mappa personalizzata luogo stampa | originale romantico +casa +viaggi
 Scatola misteriosa a tema | Non si sa cosa c'è dentro finché non si apre. | 20-90 | mystery box tema | originale divertente
 Quadro con lo spartito di un suono | La voce o la canzone preferita diventano un disegno. | 20-70 | stampa onda sonora personalizzata | originale romantico +musica
@@ -119,29 +119,29 @@ Viaggio a sorpresa | La destinazione arriva in una busta poco prima di partire. 
 Cena in un posto fuori dal comune | In una grotta, su un tram o in una serra. | 45-160 | cena location insolita | esperienza 16+ originale romantico +cucina
 
 @ relax 16+
-Massaggiatore per collo e spalle | Un quarto d'ora la sera cambia la giornata. | 30-120 | massaggiatore cervicale shiatsu | utile nonni genitori
+Massaggiatore per collo e spalle | Un quarto d'ora la sera cambia la giornata. | 30-120 | massaggiatore cervicale shiatsu | utile nonni genitori papa
 Coperta pesata | Avvolge come un abbraccio e concilia il sonno. | 35-110 | coperta ponderata | originale +casa
-Diffusore di oli essenziali | Lavanda o agrumi, a seconda dell'umore. | 16-70 | diffusore oli essenziali | collega +casa
+Diffusore di oli essenziali | Lavanda o agrumi, a seconda dell'umore. | 16-70 | diffusore oli essenziali | collega +casa mamma
 Cofanetto per un bagno caldo | Sali, candela e bombe effervescenti. | 14-45 | cofanetto bagno spa regalo | mamma +bellezza
 Mascherina per dormire in seta | Buio totale e niente segni sul viso. | 10-35 | mascherina seta notte | utile +viaggi
 Cuscino per la cervicale | Sostiene bene e migliora il riposo. | 25-90 | cuscino cervicale memory | utile
 Macchina per i suoni della notte | Pioggia, mare e fruscii per addormentarsi. | 18-60 | macchina rumore bianco | originale
-Pantofole morbide in lana | Appena si infilano, la giornata è finita. | 16-70 | pantofole lana | nonni natale +casa
+Pantofole morbide in lana | Appena si infilano, la giornata è finita. | 16-70 | pantofole lana | nonni natale +casa mamma
 Sveglia che simula l'alba | Una luce dolce al posto dell'allarme. | 30-150 | sveglia luce alba | originale utile +casa
 Poltrona massaggiante | Il massaggio serale senza uscire di casa. | 300-1500 | poltrona massaggiante | 30+ genitori +casa +generale
 Vasca idromassaggio gonfiabile | La spa in giardino o in terrazza. | 300-900 | vasca idromassaggio gonfiabile | 25+ originale +casa +generale
 Libro da colorare per adulti | Disegni fitti e matite: la testa si svuota. | 10-28 | libro da colorare adulti matite | +arte +creativita
 Pediluvio con massaggio | Acqua calda e bolle dopo una giornata in piedi. | 30-100 | pediluvio idromassaggio | 25+ utile genitori nonni
 Borsa dell'acqua calda con rivestimento morbido | Un classico che scalda le sere fredde. | 10-28 | borsa acqua calda rivestimento | natale nonni
-Giornata alle terme | Piscine calde, sauna e nient'altro da fare. | 25-90 | ingresso terme | esperienza romantico genitori
-Massaggio in un centro benessere | Un'ora intera di silenzio e oli caldi. | 40-110 | massaggio centro benessere | esperienza
-Weekend in una spa | Una notte, una colazione lenta e l'idromassaggio. | 130-450 | weekend spa hotel | esperienza 18+ romantico +generale
-Percorso serale in una spa | Vapori e luci soffuse dopo il tramonto. | 30-100 | percorso spa serale | esperienza 18+ romantico
+Giornata alle terme | Piscine calde, sauna e nient'altro da fare. | 25-90 | ingresso terme | esperienza romantico genitori mamma
+Massaggio in un centro benessere | Un'ora intera di silenzio e oli caldi. | 40-110 | massaggio centro benessere | esperienza mamma
+Weekend in una spa | Una notte, una colazione lenta e l'idromassaggio. | 130-450 | weekend spa hotel | esperienza 18+ romantico +generale valentino mamma
+Percorso serale in una spa | Vapori e luci soffuse dopo il tramonto. | 30-100 | percorso spa serale | esperienza 18+ romantico valentino
 Settimana in un hotel sul mare o alle terme | Sette giorni senza guardare l'orologio. | 600-2500 | hotel terme mare settimana | esperienza 18+ +viaggi +mare +generale
 
 @ bellezza 14+
 Cofanetto per la cura del viso | Detergente, siero e crema da usare insieme. | 16-90 | cofanetto skincare viso | mamma lei
-Profumo di nicchia | Una fragranza che non si sente addosso a tutti. | 40-220 | profumo di nicchia | 16+ romantico
+Profumo di nicchia | Una fragranza che non si sente addosso a tutti. | 40-220 | profumo di nicchia | 16+ romantico valentino
 Campioni di profumi da provare | Dieci fragranze per scoprire quella giusta. | 15-60 | set campioni profumi nicchia | originale
 Spazzola ad aria calda | Asciuga e dà forma in un solo passaggio. | 30-180 | spazzola ad aria calda | utile lei
 Piastra per capelli | Veloce e delicata, per capelli lisci o mossi. | 30-250 | piastra capelli professionale | utile lei
@@ -160,10 +160,10 @@ Taglio e piega da un bravo parrucchiere | Una pausa che si vede subito. | 25-100
 Creare il proprio profumo | Un laboratorio per comporre una fragranza unica. | 45-150 | laboratorio creare profumo | esperienza originale romantico
 
 @ moda 14+
-Sciarpa in cashmere | Leggera, calda e sempre di moda. | 35-180 | sciarpa cashmere | 20+ natale genitori
-Portafoglio in pelle italiana | Cuciture curate e colore che migliora con il tempo. | 25-120 | portafoglio pelle made in italy | 16+ collega
+Sciarpa in cashmere | Leggera, calda e sempre di moda. | 35-180 | sciarpa cashmere | 20+ natale genitori mamma
+Portafoglio in pelle italiana | Cuciture curate e colore che migliora con il tempo. | 25-120 | portafoglio pelle made in italy | 16+ collega papa
 Borsa in pelle artigianale | Fatta in Italia, adatta a ogni giorno. | 60-400 | borsa pelle artigianale italiana | 18+ lei
-Cintura in pelle con iniziali | Un classico reso personale. | 20-80 | cintura pelle personalizzata | 16+ lui
+Cintura in pelle con iniziali | Un classico reso personale. | 20-80 | cintura pelle personalizzata | 16+ lui papa
 Occhiali da sole | Una forma che sta bene a quasi tutti. | 25-220 | occhiali da sole |
 Cappello in feltro o lana | Dà carattere anche a un cappotto semplice. | 18-90 | cappello feltro lana | 18+ natale
 Guanti in pelle | Caldi dentro, eleganti fuori. | 25-100 | guanti pelle foderati | 20+ natale
@@ -172,7 +172,7 @@ Sneaker in edizione particolare | Il paio che si nota per strada. | 70-250 | sne
 Pigiama in raso o seta | Elegante anche per non uscire. | 25-150 | pigiama raso seta | 18+ lei romantico +relax
 Cravatta in seta | Per il lavoro e per le cerimonie. | 20-90 | cravatta seta artigianale | 18+ lui collega laurea
 Calze colorate in confezione regalo | Un tocco allegro sotto i pantaloni seri. | 10-40 | calze colorate set regalo | divertente collega
-Vestaglia morbida | Per le mattine lente del weekend. | 25-110 | vestaglia morbida | 18+ nonni +relax
+Vestaglia morbida | Per le mattine lente del weekend. | 25-110 | vestaglia morbida | 18+ nonni +relax mamma
 Buono per un negozio di abbigliamento | Taglia e colore li sceglie chi lo riceve. | 20-200 | buono regalo abbigliamento | utile
 Libro sulla storia della moda | Sfilate, stilisti e fotografie iconiche. | 18-70 | libro storia della moda | 16+ +cultura +lettura
 Maglione in lana merino | Caldo, leggero e facile da abbinare. | 40-160 | maglione lana merino | 18+ natale
@@ -183,16 +183,16 @@ Consulenza sui colori che donano di più | Colori, forme e un armadio che funzio
 Giornata di shopping con un'esperta | Negozi scelti e consigli sinceri. | 80-300 | personal shopper | esperienza 18+
 
 @ gioielli 14+
-Collana con iniziale | Sottile, da non togliere mai. | 15-120 | collana iniziale argento oro | lei romantico
+Collana con iniziale | Sottile, da non togliere mai. | 15-120 | collana iniziale argento oro | lei romantico valentino
 Bracciale in argento | Semplice, si abbina a tutto. | 18-120 | bracciale argento 925 | lei mamma
-Orecchini punto luce | Piccoli e luminosi, per ogni giorno. | 18-250 | orecchini punto luce | lei romantico
+Orecchini punto luce | Piccoli e luminosi, per ogni giorno. | 18-250 | orecchini punto luce | lei romantico valentino
 Orologio da polso | Linea pulita, per il lavoro e per la sera. | 45-500 | orologio da polso elegante | laurea +moda
 Orologio automatico | Si carica con il movimento del polso, senza pila. | 150-1500 | orologio automatico | 18+ originale +moda +generale
 Portagioie con scomparti | Anelli e collane finalmente separati. | 18-80 | portagioie scomparti | lei utile +casa
 Bracciale in pelle e acciaio | Discreto, adatto anche in ufficio. | 15-70 | bracciale pelle acciaio uomo | lui
 Gemelli da camicia | Un dettaglio per le occasioni importanti. | 20-120 | gemelli camicia argento | 18+ lui laurea +moda
 Collana con un piccolo diamante | Un punto luce vero, nella sua scatola. | 150-1200 | collana punto luce diamante | 18+ lei romantico
-Anello con incisione | Una data o una parola nascosta all'interno. | 25-400 | anello personalizzato incisione | 16+ romantico
+Anello con incisione | Una data o una parola nascosta all'interno. | 25-400 | anello personalizzato incisione | 16+ romantico valentino
 Bracciale in oro 18 carati | Un regalo che resta e si tramanda. | 300-2000 | bracciale oro 18 carati | 18+ mamma
 Ciondolo con la propria calligrafia | Una parola scritta a mano trasformata in gioiello. | 35-180 | gioiello personalizzato scrittura impronta | originale romantico
 Orecchini di perle | Un classico che non passa mai. | 25-300 | orecchini perle | 18+ lei mamma nonni

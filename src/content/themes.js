@@ -60,7 +60,7 @@ export const THEMES = {
   arte: { love: "l'arte", words: "arte artist* disegn* pittur* dipin* pittor* acquerell* illustraz* graffiti" },
   creativita: { love: "i lavori creativi", search: "laboratorio creativo", words: "creativ* cucit* cucire uncinett* maglia ricam* ceramic* scrapbook* decoupage handmade bigiotter* origami macrame lavoretti hobbistic*" },
   musica: { love: "la musica", words: "music* concert* cantant* rock jazz rap trap pop metal blues vinil* hip_hop techno cantautor* reggae" },
-  strumenti: { love: "suonare", search: "musica", words: "chitarr* pianofort* piano tastier* batteri* violin* basso ukulele sassofono flauto tromba suonare cantare canto dj strument* coro", closed: true },
+  strumenti: { love: "suonare", search: "musica", words: "chitarr* pianofort* piano tastier* batteri* violin* basso ukulele sassofono flauto tromba suona* cantare canto dj strument* coro", closed: true },
   teatro: { love: "il teatro", words: "teatr* musical opera lirica balletto recitaz* recitare" },
   cinema: { love: "il cinema e le serie TV", words: "cinem* film serie_tv serie netflix attori registi hollywood televisione tv" },
   saghe: { love: "le grandi saghe", search: "", words: "harry_potter star_wars signore_degli_anelli fantasy tolkien trono_di_spade marvel hobbit stranger_things nerd", closed: true },
@@ -148,15 +148,32 @@ export const RELATIONSHIPS = {
   Collega: { themes: ["ufficio"], tag: "collega" }
 };
 
+// perfect: motivo mostrato sulle idee segnate per quell'occasione.
+// classics: argomenti da cui partire quando della persona non si sa ancora niente.
 export const OCCASIONS = {
   Compleanno: { tag: "compleanno" },
-  Natale: { tag: "natale" },
-  "San Valentino": { tag: "valentino" },
-  Anniversario: { tag: "anniversario" },
+  Natale: { tag: "natale", perfect: "Bella da trovare sotto l'albero" },
+  "San Valentino": {
+    tag: "valentino",
+    perfect: "Perfetta per San Valentino",
+    classics: ["gioielli", "relax", "dolci", "bellezza", "moda", "sorprese"],
+    romantic: true
+  },
+  Anniversario: { tag: "anniversario", perfect: "Perfetta per un anniversario", romantic: true },
   Laurea: { tag: "laurea", themes: ["laurea"] },
   Battesimo: { tag: "battesimo", themes: ["battesimo"] },
-  "Festa della Mamma": { tag: "mamma", gender: "f" },
-  "Festa del Papà": { tag: "papa", gender: "m" },
+  "Festa della Mamma": {
+    tag: "mamma",
+    gender: "f",
+    perfect: "Perfetta per la Festa della Mamma",
+    classics: ["relax", "casa", "giardino", "bellezza", "te", "gioielli", "cucina"]
+  },
+  "Festa del Papà": {
+    tag: "papa",
+    gender: "m",
+    perfect: "Perfetta per la Festa del Papà",
+    classics: ["griglia", "vino", "birra", "faidate", "pratico", "auto", "cucina"]
+  },
   // Il regalo è per una coppia: solo idee da usare in due.
   Matrimonio: { tag: "nozze", themes: ["nozze"], also: ["casa", "cucina", "vino", "cocktail", "caffe", "giardino", "viaggi", "relax"], why: "Per la casa degli sposi", forTwo: true }
 };

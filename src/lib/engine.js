@@ -26,12 +26,18 @@ const POINTS = {
   tag: 6, // il tipo di regalo è proprio quello chiesto
   wrongTag: -4,
   moment: 4, // adatta a questa occasione
+  classic: 10, // lo stesso, quando della persona non si sa niente
   bond: 3, // adatta a questo rapporto
   tooRomantic: -5,
   priceFit: 3,
   cheaper: -30, // costa meno del budget: solo se non c'è altro
-  luck: 4
+  luck: 6
 };
+// Ogni idea scartata, piaciuta o già regalata sposta i punti di tutto il suo argomento.
+const TASTE = { refused: -4, liked: 3, given: 2 };
+const MAX_TASTE = 12;
+const LEARNED_FROM = 5; // da qui in su un argomento mai indicato diventa un interesse
+const LEARNED_POINTS = 6;
 const EXTRA_THEME = 0.5; // un argomento secondario vale meno di quello principale
 const SECOND_REASON = 0.3;
 const REPEATED_THEME = 3;
@@ -116,14 +122,19 @@ function readBudget(label) {
   return second === undefined ? { min: 0, max: first } : { min: first, max: second };
 }
 
+// Nelle proposte veloci ("San Valentino tra 44 giorni") l'età non si chiede.
+const USUAL_AGE = { Partner: 30, Genitore: 58, "Nonno/a": 76 };
+
 function readForm(form) {
   const occasionName = bare(form.occasion);
   const occasion =
     OCCASIONS[occasionName] ?? CUSTOM_PATTERNS.find(({ pattern }) => pattern.test(plain(form.customOccasion))) ?? {};
   // La versione 1.3 non chiede il genere, ma a volte si capisce dall'occasione.
   const gender = form.gender || occasion.gender || "";
-  const relationship = RELATIONSHIPS[bare(form.relationship).replace(/\s*\(.*$/, "")] ?? { themes: [] };
-  const age = Number.parseInt(form.age, 10);
+  const bond = bare(form.relationship).replace(/\s*\(.*$/, "");
+  const relationship = RELATIONSHIPS[bond] ?? { themes: [] };
+  const writtenAge = Number.parseInt(form.age, 10);
+  const age = Number.isNaN(writtenAge) ? USUAL_AGE[bond] ?? null : writtenAge;
   const giftType = bare(form.giftType);
   const style = STYLE_THEMES[giftType];
   const interests = readInterests(form.hobbies);
@@ -138,10 +149,11 @@ function readForm(form) {
   add("generale", POINTS.anyone);
   relationship.themes.forEach((theme) => add(theme, POINTS.relationship));
   if (age >= 65) add("comodita", POINTS.relationship);
-  if (age <= 3) add("primi_anni", POINTS.age);
+  if (age !== null && age <= 3) add("primi_anni", POINTS.age);
   if (age >= 3 && age <= 12) add("bimbi", POINTS.age);
   if (age >= 11 && age <= 19) add("ragazzi", POINTS.age);
   if (style && (style.theme !== "coppia" || couple)) add(style.theme, POINTS.style);
+  if (couple && occasion.romantic) add("coppia", POINTS.personality);
   for (const label of form.personality ?? []) {
     (PERSONALITY_THEMES[bare(label)] ?? []).forEach((theme, index) => {
       add(theme, index === 0 ? POINTS.personality : POINTS.personalityMore);
@@ -153,6 +165,8 @@ function readForm(form) {
     loved.add(theme);
   });
   (occasion.also ?? []).forEach((theme) => add(theme, POINTS.occasionHint));
+  // Se della persona non si sa niente si parte dai classici di quella festa.
+  if (loved.size === 0) (occasion.classics ?? []).forEach((theme) => add(theme, POINTS.occasionHint));
   (occasion.themes ?? []).forEach((theme) => add(theme, POINTS.occasion));
 
   return {
@@ -160,11 +174,11 @@ function readForm(form) {
     loved,
     avoided: interests.avoided,
     unknown: interests.unknown,
-    stems: interests.stems.filter(isRare),
+    stems: interests.stems.filter(isPrecise),
     occasion,
     forTwo: occasion.forTwo,
     budget: readBudget(form.budget),
-    age: Number.isNaN(age) ? null : age,
+    age,
     gender,
     couple,
     bond: relationship.tag,
@@ -191,10 +205,13 @@ const isExperience = (idea) => idea.tags.includes("esperienza");
 const withWords = (idea) => ({ ...idea, words: plain(`${idea.name} ${idea.query}`).split(" ") });
 const CATALOG = IDEAS.map(withWords);
 
-// "Bocce" indica un'idea precisa, "cucina" compare in troppe per dire qualcosa in più dell'argomento.
+// "Bocce" indica un'idea precisa, "giardinaggio" ripete solo il nome dell'argomento.
 const RARE_WORD = 10;
+const THEME_NAMES = Object.values(THEMES).flatMap(({ love }) => plain(love).split(" "));
 const mentions = (idea, stem) => idea.words.some((word) => word.startsWith(stem));
-const isRare = (stem) => CATALOG.filter((idea) => mentions(idea, stem)).length <= RARE_WORD;
+const isPrecise = (stem) =>
+  !THEME_NAMES.some((word) => word.startsWith(stem)) &&
+  CATALOG.filter((idea) => mentions(idea, stem)).length <= RARE_WORD;
 
 function isAllowed(idea, profile) {
   const { tags, theme, extra } = idea;
@@ -224,7 +241,11 @@ function countPoints(idea, profile, price) {
   let points = matches[0] + matches.slice(1).reduce((sum, value) => sum + value * SECOND_REASON, 0);
   if (profile.style) points += idea.tags.includes(profile.style.tag) ? POINTS.tag : POINTS.wrongTag;
   if (profile.stems.some((stem) => mentions(idea, stem))) points += POINTS.exactWord;
-  if (idea.tags.includes(profile.moment)) points += POINTS.moment;
+  if (idea.tags.includes(profile.moment)) points += profile.loved.size > 0 ? POINTS.moment : POINTS.classic;
+  points += [idea.theme, ...idea.extra].reduce(
+    (sum, theme, index) => sum + (profile.taste.get(theme) ?? 0) * (index === 0 ? 1 : SECOND_REASON),
+    0
+  );
   if (idea.tags.includes(profile.bond)) points += POINTS.bond;
   if (idea.tags.includes("romantico") && !profile.couple && profile.style?.tag !== "romantico") {
     points += POINTS.tooRomantic;
@@ -245,6 +266,17 @@ export function similarNames(first, second) {
   const [short, long] = [importantWords(first), importantWords(second)].sort((a, b) => a.length - b.length);
   if (short.length === 0) return plain(first) === plain(second);
   return short.filter((word) => long.includes(word)).length / short.length >= 0.6;
+}
+
+// Chi ha già ricevuto un grembiule non ne vuole un altro, chi ha ricevuto un libro sì.
+const GENERIC_GIFTS = new Set(
+  ("libro manuale corso lezione cena pranzo weekend viaggio gita tour visita notte giornata serata biglietti gioco album " +
+    "raccolta cofanetto scatola cesto macchina mesi").split(" ")
+);
+
+function sameGift(given, name) {
+  const [kind] = importantWords(given);
+  return similarNames(given, name) || (kind === importantWords(name)[0] && !GENERIC_GIFTS.has(kind));
 }
 
 function pickVaried(candidates, profile, count) {
@@ -286,7 +318,9 @@ function explain(idea, profile) {
     .sort((a, b) => profile.weights.get(b) - profile.weights.get(a))
     .map((theme) => THEMES[theme].love);
   if (reasons.length === 0) {
-    const { also = [], why } = profile.occasion;
+    if (profile.learned.has(idea.theme)) return "Simile ad altre che ti sono piaciute";
+    const { also = [], why, perfect } = profile.occasion;
+    if (perfect && idea.tags.includes(profile.moment)) return perfect;
     return THEMES[idea.theme].why ?? (also.includes(idea.theme) && why ? why : "");
   }
   const [first, second] = reasons;
@@ -306,10 +340,45 @@ function toGift({ idea, price }, profile) {
   };
 }
 
+// ── Memoria ──────────────────────────────────────────────────────────────────
+
+const BY_NAME = new Map(CATALOG.map((idea) => [plain(idea.name), idea]));
+
+// Quanto piace ogni argomento, da quello che è stato scartato, salvato o già regalato.
+function readTaste(memory) {
+  const taste = new Map();
+  for (const [kind, points] of Object.entries(TASTE)) {
+    for (const { name } of memory[kind] ?? []) {
+      const idea = BY_NAME.get(plain(name));
+      if (!idea) continue;
+      [idea.theme, ...idea.extra].forEach((theme, index) => {
+        const total = (taste.get(theme) ?? 0) + points * (index === 0 ? 1 : EXTRA_THEME);
+        taste.set(theme, Math.max(-MAX_TASTE, Math.min(MAX_TASTE, total)));
+      });
+    }
+  }
+  return taste;
+}
+
+function addMemory(profile, memory) {
+  const taste = readTaste(memory);
+  const learned = new Set();
+  for (const [theme, points] of taste) {
+    const isInterest = THEMES[theme].love && !profile.avoided.has(theme);
+    if (points < LEARNED_FROM || !isInterest || profile.weights.has(theme)) continue;
+    profile.weights.set(theme, LEARNED_POINTS);
+    learned.add(theme);
+  }
+  return { ...profile, taste, learned, given: (memory.given ?? []).map(({ name }) => name) };
+}
+
+// ── Proposte ─────────────────────────────────────────────────────────────────
+
 function choose(profile, seen, count, random) {
   const known = new Set(seen.map(plain));
   const candidates = [...profile.unknown.flatMap(topicIdeas).map(withWords), ...CATALOG]
     .filter((idea) => !known.has(plain(idea.name)) && isAllowed(idea, profile))
+    .filter((idea) => !profile.given.some((gift) => sameGift(gift, idea.name)))
     .map((idea) => ({ idea, price: priceInBudget(idea, profile.budget) }))
     .filter(({ price }) => price)
     .map((candidate) => ({ ...candidate, points: countPoints(candidate.idea, profile, candidate.price) }))
@@ -318,10 +387,12 @@ function choose(profile, seen, count, random) {
   return pickVaried(candidates, profile, count).map((choice) => toGift(choice, profile));
 }
 
-// seen: nomi delle idee già mostrate. random: si può sostituire per avere sempre lo stesso risultato.
-export function suggestGifts(form, { seen = [], count = 10, random = Math.random } = {}) {
-  const profile = readForm(form);
+// seen: nomi delle idee già mostrate. memory: quello che si sa della persona (vedi memory.js).
+// random: si può sostituire per avere sempre lo stesso risultato.
+export function suggestGifts(form, { seen: shown = [], memory = {}, count = 10, random = Math.random } = {}) {
+  const profile = addMemory(readForm(form), memory);
   profile.unknown.forEach((topic) => profile.weights.set(`topic:${topic}`, POINTS.typed));
+  const seen = [...shown, ...(memory.refused ?? []).map(({ name }) => name)];
   const gifts = choose(profile, seen, count, random);
   if (gifts.length === count || !profile.forTwo) return gifts;
   // Per un matrimonio con pochi euro le idee da coppia non bastano: si completa con i gusti della persona.

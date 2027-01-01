@@ -1,10 +1,10 @@
 // Formato delle righe spiegato in index.js.
 export default `
 @ casa 18+
-Diffusore di profumo per ambienti | Una fragranza delicata che accoglie chi entra. | 15-60 | diffusore profumo ambiente bastoncini | collega
-Plaid in lana morbida | Per le sere sul divano, bello anche solo appoggiato. | 25-120 | plaid lana morbido divano | natale nonni
+Diffusore di profumo per ambienti | Una fragranza delicata che accoglie chi entra. | 15-60 | diffusore profumo ambiente bastoncini | collega mamma
+Plaid in lana morbida | Per le sere sul divano, bello anche solo appoggiato. | 25-120 | plaid lana morbido divano | natale nonni mamma
 Lampada da tavolo di design | Cambia l'atmosfera di una stanza con una luce calda. | 30-180 | lampada da tavolo design | nozze
-Candela profumata grande | Cera vegetale e un barattolo da riutilizzare. | 12-45 | candela profumata grande cera soia | collega
+Candela profumata grande | Cera vegetale e un barattolo da riutilizzare. | 12-45 | candela profumata grande cera soia | collega mamma
 Lenzuola in cotone percalle | Fresche d'estate e piacevoli come in hotel. | 45-180 | lenzuola percalle cotone matrimoniali | utile nozze
 Vaso in vetro soffiato | Un pezzo artigianale, diverso da ogni altro. | 30-150 | vaso vetro soffiato artigianale | nozze
 Robot aspirapolvere | Pulisce i pavimenti mentre in casa si fa altro. | 150-900 | robot aspirapolvere lavapavimenti | utile nozze +tecnologia +generale
@@ -27,8 +27,8 @@ Consulenza con un arredatore | Idee e disegni per rinnovare una stanza di casa. 
 Visita a una fiera del design | Novità, colori e idee da rubare per casa propria. | 15-45 | biglietti fiera arredamento design | esperienza
 
 @ pratico 14+
-Coltellino multiuso | Forbici, cacciavite e lama in tasca, per ogni piccolo imprevisto. | 20-90 | coltellino multiuso victorinox | 18+ utile +campeggio +faidate
-Torcia ricaricabile potente | Sempre pronta in auto, in cantina o in campeggio. | 15-60 | torcia led ricaricabile potente | utile +campeggio
+Coltellino multiuso | Forbici, cacciavite e lama in tasca, per ogni piccolo imprevisto. | 20-90 | coltellino multiuso victorinox | 18+ utile +campeggio +faidate papa
+Torcia ricaricabile potente | Sempre pronta in auto, in cantina o in campeggio. | 15-60 | torcia led ricaricabile potente | utile +campeggio papa
 Borraccia termica in acciaio | Acqua fresca o tè caldo per tutta la giornata. | 14-45 | borraccia termica acciaio | 8+ utile +sport +fitness +montagna +bici
 Batteria esterna per il telefono | Salva la giornata quando la presa è lontana. | 18-60 | power bank ricarica rapida | utile +tecnologia +viaggi
 Localizzatore per chiavi e borse | Il telefono dice dove sono finite. | 12-40 | localizzatore chiavi bluetooth | utile +tecnologia +viaggi
@@ -89,9 +89,9 @@ Trapano avvitatore a batteria | Leggero e potente: quello che si usa ogni settim
 Set di punte e inserti | Per non cercare più la misura giusta. | 18-60 | set punte inserti avvitatore | utile papa
 Utensile rotante di precisione | Taglia, leviga e incide: ottimo per i lavori piccoli. | 40-150 | utensile rotante multifunzione dremel | utile +costruzioni per-tutti
 Bracciale magnetico porta viti | Viti e chiodi sempre al polso, senza perderli. | 10-25 | bracciale magnetico porta viti | utile papa divertente
-Misuratore laser di distanze | Misura una stanza intera con un clic. | 20-90 | misuratore laser distanza | utile +tecnologia
+Misuratore laser di distanze | Misura una stanza intera con un clic. | 20-90 | misuratore laser distanza | utile +tecnologia papa
 Banco da lavoro pieghevole | Un piano robusto che sparisce dietro la porta. | 40-150 | banco da lavoro pieghevole | utile
-Manuale delle riparazioni di casa | Soluzioni illustrate per i guasti più comuni. | 14-35 | manuale riparazioni casa fai da te | utile +lettura
+Manuale delle riparazioni di casa | Soluzioni illustrate per i guasti più comuni. | 14-35 | manuale riparazioni casa fai da te | utile +lettura papa
 Kit per intagliare il legno | Sgorbie, coltelli e legno tenero per iniziare. | 20-60 | kit intaglio legno principianti | originale +creativita per-tutti
 Pirografo con accessori | Per disegnare sul legno con il calore. | 20-50 | pirografo kit legno | +arte +creativita per-tutti
 Levigatrice per restaurare mobili | Riporta a nuovo un tavolo o una vecchia sedia. | 35-140 | levigatrice orbitale | utile

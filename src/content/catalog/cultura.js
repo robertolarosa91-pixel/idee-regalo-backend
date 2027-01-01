@@ -90,7 +90,7 @@ Cassa Bluetooth impermeabile | Musica in doccia, in spiaggia e in giardino. | 25
 Cuffie con cancellazione del rumore | Il mondo si spegne e resta solo la musica. | 50-400 | cuffie cancellazione rumore | utile +tecnologia +viaggi +ufficio +generale +ragazzi
 Auricolari senza fili | Piccoli, comodi e sempre in tasca. | 20-250 | auricolari wireless | utile +tecnologia +ragazzi
 Mesi di musica in streaming | Canzoni senza pubblicità, ovunque. | 20-120 | carta regalo musica streaming | utile
-Poster con il testo di una canzone | Il brano del cuore impaginato con cura. | 12-45 | poster testo canzone personalizzato | romantico originale
+Poster con il testo di una canzone | Il brano del cuore impaginato con cura. | 12-45 | poster testo canzone personalizzato | romantico originale valentino
 Libro sulla storia della musica | Dischi, concerti e retroscena raccontati bene. | 15-50 | libro storia del rock musica | +lettura +cultura
 Radio in stile vintage | L'aspetto di una volta, la comodità di oggi. | 30-150 | radio vintage bluetooth | nonni +casa
 Microfono per karaoke | Trasforma ogni cena in uno spettacolo. | 15-60 | microfono karaoke bluetooth | 5+ divertente
@@ -209,7 +209,7 @@ Visita guidata della propria città | Storie e vicoli che anche chi ci vive non 
 
 @ astronomia 8+
 Telescopio per iniziare | I crateri della Luna e gli anelli di Saturno dal balcone. | 70-450 | telescopio astronomico principianti | originale +scienza +natura
-Mappa del cielo di una data speciale | Le stelle com'erano in un giorno importante. | 20-60 | mappa stellare personalizzata | 0+ romantico originale
+Mappa del cielo di una data speciale | Le stelle com'erano in un giorno importante. | 20-60 | mappa stellare personalizzata | 0+ romantico originale valentino
 Proiettore di stelle | La camera diventa un planetario. | 20-90 | proiettore stelle galassia | 5+ divertente +casa +ragazzi
 Libro sull'universo | Pianeti, galassie e scoperte con immagini magnifiche. | 14-45 | libro universo astronomia illustrato | +scienza +lettura
 Lampada luna | Si accende con un tocco e cambia tonalità. | 15-40 | lampada luna 3d | 5+ romantico +casa

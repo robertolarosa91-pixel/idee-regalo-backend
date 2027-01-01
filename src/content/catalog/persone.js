@@ -9,10 +9,10 @@ Cesto dolce e salato | Una scatola piena di cose buone da dividere. | 20-120 | c
 Coperta con una foto stampata | Tiene caldo e fa sorridere. | 20-60 | coperta personalizzata foto | nonni natale
 Foto stampata in cornice | Il gesto più semplice, spesso il più gradito. | 10-45 | cornice foto personalizzata | nonni genitori
 Portachiavi con foto o dedica | Piccolo, sempre in tasca. | 8-22 | portachiavi personalizzato foto dedica | 8+
-Barattolo con cento pensieri | Un bigliettino al giorno, scritto da chi lo regala. | 10-25 | barattolo messaggi personalizzati | 8+ originale romantico
+Barattolo con cento pensieri | Un bigliettino al giorno, scritto da chi lo regala. | 10-25 | barattolo messaggi personalizzati | 8+ originale romantico valentino
 Calendario con le proprie foto | Dodici mesi di ricordi sulla parete. | 10-28 | calendario personalizzato foto | natale nonni genitori
 Tazza con foto o dedica | Il primo sorriso della giornata. | 8-20 | tazza personalizzata foto | 8+ collega nonni
-Colazione a domicilio | Dolci, spremuta e un biglietto, consegnati al mattino. | 22-60 | colazione a domicilio regalo | originale romantico mamma +dolci
+Colazione a domicilio | Dolci, spremuta e un biglietto, consegnati al mattino. | 22-60 | colazione a domicilio regalo | originale romantico mamma +dolci valentino
 Fiori freschi con consegna | Arrivano nel giorno giusto, con il messaggio scelto. | 20-80 | fiori a domicilio | lei mamma valentino romantico nonni
 Televisore nuovo | Schermo grande e immagini nitide. | 200-1500 | smart tv 4k | 25+ genitori nonni +cinema +casa
 Smartphone nuovo | Foto migliori e batteria che arriva a sera. | 180-1300 | smartphone | 14+ utile genitori +tecnologia +ragazzi
@@ -44,29 +44,29 @@ Orologio di valore | Un pezzo da conservare e, un giorno, da tramandare. | 500-3
 
 @ coppia 18+
 Cena a lume di candela | Un tavolo riservato e una serata senza telefoni. | 45-180 | cena romantica ristorante | esperienza romantico valentino anniversario
-Notte in un hotel di charme | Colazione in camera e nessuna sveglia. | 90-350 | hotel romantico notte | esperienza romantico anniversario
+Notte in un hotel di charme | Colazione in camera e nessuna sveglia. | 90-350 | hotel romantico notte | esperienza romantico anniversario valentino
 Weekend romantico in un borgo | Vicoli, panorama e una locanda con poche stanze. | 140-450 | weekend romantico borgo | esperienza romantico valentino
-Massaggio di coppia | Fianco a fianco, per un'ora intera. | 80-220 | massaggio di coppia | esperienza romantico +relax
+Massaggio di coppia | Fianco a fianco, per un'ora intera. | 80-220 | massaggio di coppia | esperienza romantico +relax valentino
 Notte in un castello | Mura antiche, camino e cena a tema. | 150-450 | dormire in un castello | esperienza romantico originale
 Cucinare in due con uno chef | Grembiuli, risate e la cena è pronta. | 80-200 | corso di cucina coppia | esperienza romantico divertente +cucina
 Servizio fotografico di coppia | Foto belle, finalmente insieme. | 80-350 | servizio fotografico coppia | esperienza romantico anniversario
 Fuga a due a sorpresa | La meta si scopre solo in aeroporto. | 300-1500 | viaggio a sorpresa coppia | esperienza romantico originale +viaggi
 Viaggio a due in un'isola | Spiagge, tramonti e nessun programma. | 700-3000 | viaggio romantico isola | esperienza romantico anniversario +mare
-Tramonto e bollicine | Un punto panoramico, due calici e il telefono spento. | 10-35 | aperitivo romantico tramonto | esperienza romantico divertente
-Cento appuntamenti da grattare | Ogni riquadro nasconde un'idea per la prossima uscita. | 14-30 | poster 100 appuntamenti da grattare | romantico divertente originale
+Tramonto e bollicine | Un punto panoramico, due calici e il telefono spento. | 10-35 | aperitivo romantico tramonto | esperienza romantico divertente valentino
+Cento appuntamenti da grattare | Ogni riquadro nasconde un'idea per la prossima uscita. | 14-30 | poster 100 appuntamenti da grattare | romantico divertente originale valentino
 Libro delle ragioni per cui ti amo | Da completare a mano, una pagina alla volta. | 10-25 | libro motivi per cui ti amo da compilare | romantico valentino
-Bracciali di coppia | Due pezzi che si riconoscono. | 15-80 | bracciali coppia | romantico anniversario
-Lampade che si accendono a distanza | Se ne tocca una e si illumina anche l'altra. | 50-150 | lampade amicizia distanza touch | romantico originale +tecnologia
-Album della nostra storia | Date, foto e biglietti dal primo giorno. | 18-60 | album fotografico coppia personalizzato | romantico anniversario
-Canzone scritta apposta | Un testo su misura, cantato davvero. | 40-250 | canzone personalizzata regalo | romantico originale +musica
-Completo intimo elegante | Da scegliere con cura, nella taglia giusta. | 25-150 | completo intimo elegante | romantico lei
+Bracciali di coppia | Due pezzi che si riconoscono. | 15-80 | bracciali coppia | romantico anniversario valentino
+Lampade che si accendono a distanza | Se ne tocca una e si illumina anche l'altra. | 50-150 | lampade amicizia distanza touch | romantico originale +tecnologia valentino
+Album della nostra storia | Date, foto e biglietti dal primo giorno. | 18-60 | album fotografico coppia personalizzato | romantico anniversario valentino
+Canzone scritta apposta | Un testo su misura, cantato davvero. | 40-250 | canzone personalizzata regalo | romantico originale +musica valentino
+Completo intimo elegante | Da scegliere con cura, nella taglia giusta. | 25-150 | completo intimo elegante | romantico lei valentino
 Accappatoi coordinati per due | Per le domeniche lente. | 35-120 | accappatoi coppia personalizzati | romantico +relax
-Cestino da picnic per due | Coperta, calici e tagliere in una valigetta di vimini. | 35-130 | cestino picnic 2 persone | romantico originale +natura
+Cestino da picnic per due | Coperta, calici e tagliere in una valigetta di vimini. | 35-130 | cestino picnic 2 persone | romantico originale +natura valentino
 Carte con sfide per la coppia | Domande e piccole prove da fare insieme. | 12-35 | gioco di coppia sfide | romantico divertente +giochi
-Candela da massaggio | Si scioglie e diventa olio profumato. | 12-35 | candela da massaggio | romantico +relax
+Candela da massaggio | Si scioglie e diventa olio profumato. | 12-35 | candela da massaggio | romantico +relax valentino
 Fedina in oro | Semplice, per dire una cosa importante. | 120-900 | fedina oro | romantico anniversario +gioielli
 Gioiello importante in oro e diamanti | Per un anniversario da ricordare. | 800-4000 | anello diamante oro | 25+ lei romantico anniversario +gioielli
-Quadro con la data del primo incontro | Una stampa essenziale, con il luogo e le coordinate. | 18-60 | quadro personalizzato coppia data coordinate | romantico originale anniversario
+Quadro con la data del primo incontro | Una stampa essenziale, con il luogo e le coordinate. | 18-60 | quadro personalizzato coppia data coordinate | romantico originale anniversario valentino
 
 @ famiglia 25+
 Libro da farsi raccontare | Domande guidate per mettere per iscritto una vita intera. | 12-28 | libro ricordi nonna nonno mamma papà raccontami | 45+ originale nonni genitori mamma papa
