@@ -72,10 +72,11 @@ test("pagine pubbliche e indirizzi sbagliati", async () => {
   const ads = await fetch(`${ADDRESS}/app-ads.txt`);
   assert.match(ads.headers.get("content-type"), /^text\/plain/);
   assert.equal((await ads.text()).trim(), "google.com, pub-3991891209567410, DIRECT, f08c47fec0942fa0");
-  for (const address of ["/delete-account", "/delete-account/"]) {
+  const pages = { "/delete-account": /Elimina account/, "/delete-account/": /Elimina account/, "/privacy": /Informativa sulla privacy/ };
+  for (const [address, content] of Object.entries(pages)) {
     const page = await fetch(ADDRESS + address);
     assert.equal(page.status, 200, address);
-    assert.match(await page.text(), /Elimina account/);
+    assert.match(await page.text(), content);
   }
   assert.equal((await fetch(`${ADDRESS}/src/lib/engine.js`)).status, 404);
 });

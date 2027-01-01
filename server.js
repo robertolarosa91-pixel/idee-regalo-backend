@@ -15,10 +15,11 @@ const MAX_ROUNDS = 20;
 const app = express();
 app.disable("x-powered-by");
 
-// Pagine pubbliche: /app-ads.txt e /delete-account.
+// Pagine pubbliche: /app-ads.txt, /delete-account e /privacy. Sono la riserva di quelle del sito.
 const PUBLIC = fileURLToPath(new URL("public", import.meta.url));
 app.use(express.static(PUBLIC));
 app.get("/delete-account", (request, response) => response.sendFile("delete-account.html", { root: PUBLIC }));
+app.get("/privacy", (request, response) => response.sendFile("privacy.html", { root: PUBLIC }));
 
 // L'app Android si presenta come https://localhost.
 app.use(cors({ origin: "https://localhost", maxAge: 86_400 }));
