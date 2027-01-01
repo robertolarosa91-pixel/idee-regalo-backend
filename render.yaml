@@ -1,5 +1,5 @@
-# Il sito di Idee Regalo: pagine già pronte nella cartella sito, create da crea_sito.mjs.
-# Il server delle idee (idee-regalo-backend) è configurato a parte e non viene toccato.
+# Facoltativo: pubblica la cartella sito anche come sito statico gratuito, che non va mai in pausa.
+# Il server idee-regalo-backend è configurato a parte e non viene toccato.
 services:
   - type: web
     runtime: static

@@ -1,5 +1,7 @@
-// Server di Idee Regalo per chi usa ancora l'app 1.3: riceve il questionario e risponde con 10 idee.
-// Dalla versione 1.4 l'app sceglie le idee da sola, con lo stesso motore che si trova in src/.
+// Server di Idee Regalo. Fa due cose:
+//   mostra il sito, pagine già pronte nella cartella sito/
+//   risponde a chi usa ancora l'app 1.3, che manda il questionario e riceve 10 idee. Dalla versione 1.4
+//   l'app le sceglie da sola, con lo stesso motore che si trova in src/.
 
 import { createHash } from "node:crypto";
 import { fileURLToPath } from "node:url";
@@ -15,18 +17,17 @@ const MAX_ROUNDS = 20;
 const app = express();
 app.disable("x-powered-by");
 
-// Pagine pubbliche: /app-ads.txt, /delete-account e /privacy. Sono la riserva di quelle del sito.
-const PUBLIC = fileURLToPath(new URL("public", import.meta.url));
-app.use(express.static(PUBLIC));
-app.get("/delete-account", (request, response) => response.sendFile("delete-account.html", { root: PUBLIC }));
-app.get("/privacy", (request, response) => response.sendFile("privacy.html", { root: PUBLIC }));
+app.use(express.static(fileURLToPath(new URL("sito", import.meta.url)), { maxAge: "1h" }));
+// Indirizzi già comunicati a Google Play.
+app.get("/delete-account", (request, response) => response.redirect(301, "/elimina-account.html"));
+app.get("/privacy", (request, response) => response.redirect(301, "/privacy.html"));
 
 // L'app Android si presenta come https://localhost.
 app.use(cors({ origin: "https://localhost", maxAge: 86_400 }));
 app.use(express.json({ limit: "20kb" }));
 
-app.get("/", (request, response) => {
-  response.json({ ok: true, message: "Idee Regalo backend attivo", version: VERSION });
+app.get("/stato", (request, response) => {
+  response.json({ ok: true, version: VERSION });
 });
 
 // ── Idee ─────────────────────────────────────────────────────────────────────
