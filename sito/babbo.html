@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Babbo Natale segreto: scopri a chi fai il regalo</title>
+    <meta name="description" content="Apri il link da solo: è un segreto. Il sorteggio è fatto con l'app Idee Regalo.">
+    <meta name="robots" content="noindex">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Idee Regalo">
+    <meta property="og:locale" content="it_IT">
+    <meta property="og:title" content="Babbo Natale segreto: scopri a chi fai il regalo">
+    <meta property="og:description" content="Apri il link da solo: è un segreto. Il sorteggio è fatto con l'app Idee Regalo.">
+    <meta property="og:url" content="https://idee-regalo-backend.onrender.com/babbo.html">
+    <meta property="og:image" content="https://idee-regalo-backend.onrender.com/immagini/anteprima-babbo.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="theme-color" content="#faf6ff" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#140a24" media="(prefers-color-scheme: dark)">
+    <link rel="icon" href="immagini/icona-48.png" sizes="48x48">
+    <link rel="apple-touch-icon" href="immagini/icona-192.png">
+    <link rel="preload" href="caratteri/figtree.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="stile.css?v=692e6091">
+    <script type="module" src="babbo.js?v=b5f70425"></script>
+  </head>
+  <body>
+    <header class="top">
+      <a class="brand" href="index.html"><img src="immagini/marchio.webp" width="67" height="144" alt="">Idee Regalo</a>
+      <nav>
+        <a href="index.html#idee">Idee</a>
+        <a href="index.html#app">L'app</a>
+        <a class="button button-small" href="https://play.google.com/store/apps/details?id=com.roberto.ideeregalo">Scarica l'app</a>
+      </nav>
+    </header>
+    <main>
+      <section class="secret" id="secret">
+        <img id="picture" src="immagini/babbo.webp" width="480" height="480" alt="">
+        <h1 id="title">Babbo Natale segreto</h1>
+        <p class="lead" id="text">Il link si sta aprendo…</p>
+        <div class="buttons"><button type="button" class="button" id="reveal" hidden>Scopri a chi fai il regalo</button></div>
+        <p class="secret-name" id="name" tabindex="-1"></p>
+        <dl id="details"></dl>
+        <div class="buttons" id="after" hidden>
+          <a class="button" href="index.html#idee">Cerca un'idea</a>
+          <button type="button" class="button button-soft" id="hide">Ho capito, nascondi</button>
+        </div>
+        <noscript><p>Per vedere questa pagina serve JavaScript, che nel tuo browser è disattivato.</p></noscript>
+      </section>
+      <section class="app-box">
+        <div>
+          <h2>Organizza anche tu un sorteggio</h2>
+          <p>Con l'app Idee Regalo scrivi i nomi, decidi chi tenere separato e mandi a ognuno il suo link. È gratis.</p>
+          <a class="button button-light" href="https://play.google.com/store/apps/details?id=com.roberto.ideeregalo">Scarica l'app</a>
+        </div>
+        <img class="phone" src="immagini/app-idee.webp" width="472" height="998" loading="lazy" alt="L'app Idee Regalo con dieci idee regalo">
+      </section>
+    </main>
+    <footer>
+      <p>In qualità di Affiliato Amazon io ricevo un guadagno dagli acquisti idonei.</p>
+      <nav>
+        <a href="privacy.html">Privacy</a>
+        <a href="elimina-account.html">Elimina account</a>
+        <a href="mailto:supporto.ideeregalo@gmail.com">Assistenza</a>
+      </nav>
+      <p>Idee Regalo è di Roberto La Rosa.</p>
+    </footer>
+  </body>
+</html>

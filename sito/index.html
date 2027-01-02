@@ -16,18 +16,20 @@
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="theme-color" content="#fff8fa" media="(prefers-color-scheme: light)">
-    <meta name="theme-color" content="#0b1020" media="(prefers-color-scheme: dark)">
+    <meta name="theme-color" content="#faf6ff" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#140a24" media="(prefers-color-scheme: dark)">
     <link rel="icon" href="immagini/icona-48.png" sizes="48x48">
     <link rel="apple-touch-icon" href="immagini/icona-192.png">
-    <link rel="stylesheet" href="stile.css?v=c32298a9">
+    <link rel="preload" href="caratteri/figtree.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="stile.css?v=692e6091">
   </head>
   <body>
     <header class="top">
-      <a class="brand" href="index.html"><img src="immagini/icona-192.png" width="36" height="36" alt="">Idee Regalo</a>
+      <a class="brand" href="index.html"><img src="immagini/marchio.webp" width="67" height="144" alt="">Idee Regalo</a>
       <nav>
         <a href="index.html#idee">Idee</a>
         <a href="index.html#app">L'app</a>
+        <a class="button button-small" href="https://play.google.com/store/apps/details?id=com.roberto.ideeregalo">Scarica l'app</a>
       </nav>
     </header>
     <main>
@@ -35,60 +37,68 @@
         <div>
           <h1>Il regalo giusto, senza ricerche infinite</h1>
           <p class="lead">Scegli per chi è il regalo e quanto vuoi spendere: qui trovi idee pensate per quella persona. Con l'app diventano su misura.</p>
-          <div class="buttons"><a class="button" href="https://play.google.com/store/apps/details?id=com.roberto.ideeregalo">Scarica l'app gratis</a><a class="button button-soft" href="#idee">Guarda le idee</a></div>
+          <div class="buttons"><a class="button button-light" href="https://play.google.com/store/apps/details?id=com.roberto.ideeregalo">Scarica l'app gratis</a><a class="button button-clear" href="#idee">Guarda le idee</a></div>
         </div>
-        <img src="immagini/app-feste.webp" width="366" height="774" alt="L'app Idee Regalo mostra il compleanno della mamma tra pochi giorni e le idee per San Valentino">
+        <img src="immagini/regalo.webp" width="640" height="640" alt="">
       </section>
       <div id="idee">
         <section>
           <h2>Le feste in arrivo</h2>
           <div class="tiles">
-          <a class="tile" href="regali-san-valentino-per-lui.html"><span aria-hidden="true">💘</span>San Valentino per lui</a>
-          <a class="tile" href="regali-san-valentino-per-lei.html"><span aria-hidden="true">🌹</span>San Valentino per lei</a>
-          <a class="tile" href="regali-san-valentino-economici.html"><span aria-hidden="true">💌</span>San Valentino sotto i 20 euro</a>
-          <a class="tile" href="regali-festa-del-papa.html"><span aria-hidden="true">👨</span>Festa del Papà</a>
-          <a class="tile" href="regali-festa-della-mamma.html"><span aria-hidden="true">👩</span>Festa della Mamma</a>
+          <a class="tile" href="regali-san-valentino-per-lui.html"><img src="immagini/oggetti/partner-m.webp" width="232" height="232" loading="lazy" alt=""><span>San Valentino per lui</span></a>
+          <a class="tile" href="regali-san-valentino-per-lei.html"><img src="immagini/oggetti/partner-f.webp" width="232" height="232" loading="lazy" alt=""><span>San Valentino per lei</span></a>
+          <a class="tile" href="regali-san-valentino-economici.html"><img src="immagini/oggetti/cuori.webp" width="232" height="232" loading="lazy" alt=""><span>San Valentino sotto i 20 euro</span></a>
+          <a class="tile" href="regali-festa-del-papa.html"><img src="immagini/oggetti/tazza.webp" width="232" height="232" loading="lazy" alt=""><span>Festa del Papà</span></a>
+          <a class="tile" href="regali-festa-della-mamma.html"><img src="immagini/oggetti/mazzo.webp" width="232" height="232" loading="lazy" alt=""><span>Festa della Mamma</span></a>
           </div>
         </section>
         <section>
           <h2>Per chi è il regalo</h2>
           <div class="tiles">
-          <a class="tile" href="regali-compleanno-mamma.html"><span aria-hidden="true">🎂</span>Compleanno della mamma</a>
-          <a class="tile" href="regali-compleanno-papa.html"><span aria-hidden="true">🎉</span>Compleanno del papà</a>
-          <a class="tile" href="regali-migliore-amica.html"><span aria-hidden="true">👯</span>Migliore amica</a>
-          <a class="tile" href="regali-nonni.html"><span aria-hidden="true">👵</span>Nonni</a>
-          <a class="tile" href="regali-colleghi.html"><span aria-hidden="true">💼</span>Colleghi</a>
-          <a class="tile" href="regali-bambini-3-5-anni.html"><span aria-hidden="true">🧸</span>Bambini 3-5 anni</a>
-          <a class="tile" href="regali-bambini-6-10-anni.html"><span aria-hidden="true">🪁</span>Bambini 6-10 anni</a>
+          <a class="tile" href="regali-compleanno-mamma.html"><img src="immagini/oggetti/genitore-f.webp" width="232" height="232" loading="lazy" alt=""><span>Compleanno della mamma</span></a>
+          <a class="tile" href="regali-compleanno-papa.html"><img src="immagini/oggetti/genitore-m.webp" width="232" height="232" loading="lazy" alt=""><span>Compleanno del papà</span></a>
+          <a class="tile" href="regali-migliore-amica.html"><img src="immagini/oggetti/migliore-f.webp" width="232" height="232" loading="lazy" alt=""><span>Migliore amica</span></a>
+          <a class="tile" href="regali-nonni.html"><img src="immagini/oggetti/nonno-f.webp" width="232" height="232" loading="lazy" alt=""><span>Nonni</span></a>
+          <a class="tile" href="regali-colleghi.html"><img src="immagini/oggetti/collega-m.webp" width="232" height="232" loading="lazy" alt=""><span>Colleghi</span></a>
+          <a class="tile" href="regali-bambini-3-5-anni.html"><img src="immagini/oggetti/orsetto.webp" width="232" height="232" loading="lazy" alt=""><span>Bambini 3-5 anni</span></a>
+          <a class="tile" href="regali-bambini-6-10-anni.html"><img src="immagini/oggetti/mattoncini.webp" width="232" height="232" loading="lazy" alt=""><span>Bambini 6-10 anni</span></a>
           </div>
         </section>
         <section>
           <h2>Le occasioni importanti</h2>
           <div class="tiles">
-          <a class="tile" href="regali-laurea.html"><span aria-hidden="true">🎓</span>Laurea</a>
-          <a class="tile" href="regali-matrimonio.html"><span aria-hidden="true">💒</span>Matrimonio</a>
-          <a class="tile" href="regali-battesimo.html"><span aria-hidden="true">👶</span>Battesimo e nascita</a>
+          <a class="tile" href="regali-laurea.html"><img src="immagini/oggetti/tocco.webp" width="232" height="232" loading="lazy" alt=""><span>Laurea</span></a>
+          <a class="tile" href="regali-matrimonio.html"><img src="immagini/oggetti/nuziale.webp" width="232" height="232" loading="lazy" alt=""><span>Matrimonio</span></a>
+          <a class="tile" href="regali-battesimo.html"><img src="immagini/oggetti/biberon.webp" width="232" height="232" loading="lazy" alt=""><span>Battesimo e nascita</span></a>
           </div>
         </section>
         <section>
           <h2>Passioni</h2>
           <div class="tiles">
-          <a class="tile" href="regali-chi-ama-cucinare.html"><span aria-hidden="true">🍝</span>Chi ama cucinare</a>
-          <a class="tile" href="regali-chi-ama-leggere.html"><span aria-hidden="true">📚</span>Chi ama leggere</a>
-          <a class="tile" href="regali-chi-ama-viaggiare.html"><span aria-hidden="true">✈️</span>Chi ama viaggiare</a>
-          <a class="tile" href="esperienze-da-regalare.html"><span aria-hidden="true">🎟️</span>Esperienze da regalare</a>
+          <a class="tile" href="regali-chi-ama-cucinare.html"><img src="immagini/oggetti/pentola.webp" width="232" height="232" loading="lazy" alt=""><span>Chi ama cucinare</span></a>
+          <a class="tile" href="regali-chi-ama-leggere.html"><img src="immagini/oggetti/libri.webp" width="232" height="232" loading="lazy" alt=""><span>Chi ama leggere</span></a>
+          <a class="tile" href="regali-chi-ama-viaggiare.html"><img src="immagini/oggetti/valigia.webp" width="232" height="232" loading="lazy" alt=""><span>Chi ama viaggiare</span></a>
+          <a class="tile" href="esperienze-da-regalare.html"><img src="immagini/oggetti/biglietti.webp" width="232" height="232" loading="lazy" alt=""><span>Esperienze da regalare</span></a>
           </div>
         </section>
       </div>
       <section id="app">
         <h2>Cosa fa l'app</h2>
         <div class="features">
-          <div><img src="immagini/app-idee.webp" width="366" height="774" loading="lazy" alt="Dieci idee regalo nell'app"><h3>Idee su misura</h3><p>Occasione, età, carattere, interessi e budget: in tre passaggi ricevi 10 idee, scelte tra oltre 1.000.</p></div>
-          <div><img src="immagini/app-persone.webp" width="366" height="774" loading="lazy" alt="Le persone salvate nell'app con i prossimi compleanni"><h3>Mai più compleanni dimenticati</h3><p>Salva le persone a cui tieni: l'app ti avvisa in tempo e ricorda i regali già fatti.</p></div>
-          <div><img src="immagini/app-lista.webp" width="366" height="774" loading="lazy" alt="Una lista dei desideri da condividere"><h3>La tua lista dei desideri</h3><p>Scegli cosa vorresti ricevere e manda un link: chi lo apre vede le idee, anche senza l'app.</p></div>
+          <div class="feature"><h3>Idee su misura</h3><p>Occasione, età, carattere, interessi e budget: in tre passaggi ricevi 10 idee, scelte tra oltre 1.000.</p><img class="phone" src="immagini/app-idee.webp" width="472" height="998" loading="lazy" alt="Dieci idee regalo nell'app"></div>
+          <div class="feature"><h3>Mai più compleanni dimenticati</h3><p>Salva le persone a cui tieni: l'app ti avvisa in tempo e ricorda i regali già fatti.</p><img class="phone" src="immagini/app-persone.webp" width="472" height="998" loading="lazy" alt="Le persone salvate nell'app con i prossimi compleanni"></div>
+          <div class="feature"><h3>La tua lista dei desideri</h3><p>Scegli cosa vorresti ricevere e manda un link: chi lo apre vede le idee, anche senza l'app.</p><img class="phone" src="immagini/app-lista.webp" width="472" height="998" loading="lazy" alt="Una lista dei desideri da condividere"></div>
+        </div>
+        <div class="tools">
+          <div class="tool"><span class="stage"><img src="immagini/oggetti/busta.webp" width="232" height="232" loading="lazy" alt=""></span><div><h3>Frasi per il biglietto</h3><p>Più di 200 frasi affettuose, spiritose o eleganti, con il nome già al posto giusto.</p></div></div>
+          <div class="tool"><span class="stage"><img src="immagini/oggetti/salvadanaio.webp" width="232" height="232" loading="lazy" alt=""></span><div><h3>Regalo di gruppo</h3><p>Scrivi chi partecipa: l'app divide la spesa e ricorda chi ha già dato la quota.</p></div></div>
+          <div class="tool"><span class="stage"><img src="immagini/oggetti/babbo.webp" width="232" height="232" loading="lazy" alt=""></span><div><h3>Babbo Natale segreto</h3><p>Il sorteggio in un tocco: ognuno scopre il suo nome da un link.</p></div></div>
+          <div class="tool"><span class="stage"><img src="immagini/oggetti/pacco.webp" width="232" height="232" loading="lazy" alt=""></span><div><h3>Niente doppioni</h3><p>Chi apre la tua lista prenota un regalo, e gli altri lo vedono. Tu no.</p></div></div>
+          <div class="tool"><span class="stage"><img src="immagini/oggetti/calendario.webp" width="232" height="232" loading="lazy" alt=""></span><div><h3>Il widget</h3><p>I prossimi compleanni e le feste sulla schermata Home, con i giorni che mancano.</p></div></div>
+          <div class="tool"><span class="stage"><img src="immagini/oggetti/rubrica.webp" width="232" height="232" loading="lazy" alt=""></span><div><h3>Compleanni dalla rubrica</h3><p>Porti nell'app le date che hai già nei contatti, senza riscriverle.</p></div></div>
         </div>
         <p class="centered"><a class="button" href="https://play.google.com/store/apps/details?id=com.roberto.ideeregalo">Scarica gratis da Google Play</a></p>
-        <p class="note centered">Funziona senza account e anche senza connessione. L'app contiene pubblicità.</p>
+        <p class="note centered">Le idee funzionano senza account e anche senza connessione. L'app contiene pubblicità.</p>
       </section>
     </main>
     <footer>

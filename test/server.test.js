@@ -69,6 +69,7 @@ test("il sito, gli indirizzi già dati a Google Play e quelli sbagliati", async 
   const pages = {
     "/": /Il regalo giusto, senza ricerche infinite/, "/privacy.html": /Informativa sulla privacy/, "/privacy": /Informativa sulla privacy/,
     "/delete-account": /Elimina account/, "/delete-account/": /Elimina account/, "/lista.html": /lista\.js/,
+    "/babbo.html": /babbo\.js/,
     "/regali-san-valentino-per-lui.html": /tag=ideeregalo26-21/
   };
   for (const [address, content] of Object.entries(pages)) {
@@ -77,6 +78,16 @@ test("il sito, gli indirizzi già dati a Google Play e quelli sbagliati", async 
     assert.match(page.headers.get("content-type"), /^text\/html/);
     assert.equal(page.headers.get("x-powered-by"), null);
     assert.match(await page.text(), content, address);
+  }
+  // Quello che la grafica e le pagine interattive caricano da sole.
+  const files = {
+    "/stile.css": /^text\/css/, "/lista.js": /javascript/, "/babbo.js": /javascript/, "/caratteri/figtree.woff2": /^font\/woff2/,
+    "/immagini/regalo.webp": /^image\/webp/, "/immagini/oggetti/pacco.webp": /^image\/webp/, "/immagini/anteprima-babbo.jpg": /^image\/jpeg/
+  };
+  for (const [address, type] of Object.entries(files)) {
+    const file = await fetch(ADDRESS + address);
+    assert.equal(file.status, 200, address);
+    assert.match(file.headers.get("content-type"), type, address);
   }
   const ads = await fetch(`${ADDRESS}/app-ads.txt`);
   assert.match(ads.headers.get("content-type"), /^text\/plain/);
