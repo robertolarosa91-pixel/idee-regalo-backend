@@ -1,4 +1,4 @@
-//#region ../idee-regalo/src/lib/santa.js
+//#region ../../idee-regalo/src/lib/santa.js
 var e = 120, t = (t) => String(t ?? "").replace(/[\p{C}\s]+/gu, " ").trim().slice(0, e);
 function n(e, t) {
 	let n = t >>> 0;
@@ -25,7 +25,7 @@ function i(e) {
 	}
 }
 //#endregion
-//#region sito/pagina.js
+//#region pagina.js
 var a = (e) => document.getElementById(e);
 function o(e, t, ...n) {
 	let r = Object.assign(document.createElement(e), t);

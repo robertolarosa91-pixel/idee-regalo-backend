@@ -1,4 +1,4 @@
-//#region ../idee-regalo/src/config.js
+//#region ../../idee-regalo/src/config.js
 var e = "https://ideeregalo.web.app", t = "ideeregalo26-21", n = /^(corso|lezion[ei]|bigliett[oi]|voucher|weekend|cena|degustazione|ingresso|giornata|tour|visita|volo|escursione|laboratorio|masterclass)\b/i, r = (e) => e.experience ?? (/esperienz/i.test(e.category || "") || n.test(e.name || ""));
 function i(e) {
 	let t = String(e.price || "").trim().replace(/\s*-\s*/g, "–");
@@ -600,7 +600,7 @@ function C(e) {
 	};
 }
 //#endregion
-//#region ../idee-regalo/src/content/pictures.js
+//#region ../../idee-regalo/src/content/pictures.js
 var se = [
 	["attrezzi", "porta_viti attrezzi_completa"],
 	["bacchetta", "magia mago bacchetta"],
@@ -792,7 +792,7 @@ function le(e) {
 	return n ?? w[k(t)] ?? "pacco";
 }
 //#endregion
-//#region sito/pagina.js
+//#region pagina.js
 var A = (e) => document.getElementById(e);
 function j(e, t, ...n) {
 	let r = Object.assign(document.createElement(e), t);
@@ -907,7 +907,7 @@ async function he(e, t) {
 	}), B(e, t, "");
 }
 //#endregion
-//#region sito/lista.js
+//#region lista.js
 var G = (e) => e ? `La lista dei desideri di ${e}` : "Una lista dei desideri", ge = {
 	[_.wishes]: {
 		title: G,
