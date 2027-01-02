@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { access, readFile } from "node:fs/promises";
 import { after, test } from "node:test";
 
 process.env.PORT = "0";
@@ -65,35 +66,31 @@ test("richieste vuote, rotte o enormi vengono respinte", async () => {
   assert.equal((await ask(form({ personality: "testo", age: null, budget: 7, refreshKey: "x" }))).status, 200);
 });
 
-test("il sito, gli indirizzi già dati a Google Play e quelli sbagliati", async () => {
-  const pages = {
-    "/": /Il regalo giusto, senza ricerche infinite/, "/privacy.html": /Informativa sulla privacy/, "/privacy": /Informativa sulla privacy/,
-    "/delete-account": /Elimina account/, "/delete-account/": /Elimina account/, "/lista.html": /lista\.js/,
-    "/babbo.html": /babbo\.js/,
-    "/regali-san-valentino-per-lui.html": /tag=ideeregalo26-21/
-  };
-  for (const [address, content] of Object.entries(pages)) {
-    const page = await fetch(ADDRESS + address);
-    assert.equal(page.status, 200, address);
-    assert.match(page.headers.get("content-type"), /^text\/html/);
-    assert.equal(page.headers.get("x-powered-by"), null);
-    assert.match(await page.text(), content, address);
+test("i vecchi indirizzi portano al sito nuovo, con la stessa pagina", async () => {
+  for (const address of ["/", "/privacy.html", "/privacy", "/delete-account", "/lista.html?a=1", "/app-ads.txt", "/immagini/icona-48.png"]) {
+    const answer = await fetch(ADDRESS + address, { redirect: "manual" });
+    assert.equal(answer.status, 301, address);
+    assert.equal(answer.headers.get("location"), `https://ideeregalo.web.app${address}`);
+    assert.equal(answer.headers.get("x-powered-by"), null);
   }
-  // Quello che la grafica e le pagine interattive caricano da sole.
-  const files = {
-    "/stile.css": /^text\/css/, "/lista.js": /javascript/, "/babbo.js": /javascript/, "/caratteri/figtree.woff2": /^font\/woff2/,
-    "/immagini/regalo.webp": /^image\/webp/, "/immagini/oggetti/pacco.webp": /^image\/webp/, "/immagini/anteprima-babbo.jpg": /^image\/jpeg/
-  };
-  for (const [address, type] of Object.entries(files)) {
-    const file = await fetch(ADDRESS + address);
-    assert.equal(file.status, 200, address);
-    assert.match(file.headers.get("content-type"), type, address);
-  }
-  const ads = await fetch(`${ADDRESS}/app-ads.txt`);
-  assert.match(ads.headers.get("content-type"), /^text\/plain/);
-  assert.equal((await ads.text()).trim(), "google.com, pub-3991891209567410, DIRECT, f08c47fec0942fa0");
   assert.equal((await (await fetch(`${ADDRESS}/stato`)).json()).ok, true);
-  for (const hidden of ["/src/lib/engine.js", "/package.json", "/server.js"]) {
-    assert.equal((await fetch(ADDRESS + hidden)).status, 404, hidden);
-  }
+  assert.equal((await fetch(`${ADDRESS}/altro`, { method: "POST" })).status, 404);
+});
+
+// Il sito che si pubblica su Firebase: pagine, file e regole degli indirizzi.
+test("il sito ha tutte le sue pagine e i suoi file", async () => {
+  const read = (name) => readFile(new URL(`../sito/${name}`, import.meta.url), "utf8");
+  const pages = {
+    "index.html": /Il regalo giusto, senza ricerche infinite/, "privacy.html": /Informativa sulla privacy/,
+    "elimina-account.html": /Elimina account/, "lista.html": /lista\.js/, "babbo.html": /babbo\.js/, "404.html": /<base href="\/">/,
+    "regali-san-valentino-per-lui.html": /tag=ideeregalo26-21/
+  };
+  for (const [name, content] of Object.entries(pages)) assert.match(await read(name), content, name);
+  for (const name of Object.keys(pages)) assert.ok(!(await read(name)).includes("onrender.com"), name);
+  assert.equal((await read("app-ads.txt")).trim(), "google.com, pub-3991891209567410, DIRECT, f08c47fec0942fa0");
+  const files = ["stile.css", "lista.js", "babbo.js", "caratteri/figtree.woff2", "immagini/regalo.webp", "immagini/oggetti/pacco.webp", "immagini/anteprima-babbo.jpg"];
+  for (const name of files) await access(new URL(`../sito/${name}`, import.meta.url));
+  const { hosting } = JSON.parse(await readFile(new URL("../firebase.json", import.meta.url), "utf8"));
+  assert.equal(hosting.site, "ideeregalo");
+  assert.deepEqual(hosting.redirects.map(({ source }) => source), ["/privacy", "/delete-account"]);
 });

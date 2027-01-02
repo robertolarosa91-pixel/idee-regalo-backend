@@ -1,5 +1,5 @@
 //#region ../idee-regalo/src/config.js
-var e = "https://idee-regalo-backend.onrender.com", t = "ideeregalo26-21", n = /^(corso|lezion[ei]|bigliett[oi]|voucher|weekend|cena|degustazione|ingresso|giornata|tour|visita|volo|escursione|laboratorio|masterclass)\b/i, r = (e) => e.experience ?? (/esperienz/i.test(e.category || "") || n.test(e.name || ""));
+var e = "https://ideeregalo.web.app", t = "ideeregalo26-21", n = /^(corso|lezion[ei]|bigliett[oi]|voucher|weekend|cena|degustazione|ingresso|giornata|tour|visita|volo|escursione|laboratorio|masterclass)\b/i, r = (e) => e.experience ?? (/esperienz/i.test(e.category || "") || n.test(e.name || ""));
 function i(e) {
 	let t = String(e.price || "").trim().replace(/\s*-\s*/g, "–");
 	return t ? `Budget ${t}` : "";

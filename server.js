@@ -1,10 +1,9 @@
 // Server di Idee Regalo. Fa due cose:
-//   mostra il sito, pagine già pronte nella cartella sito/
 //   risponde a chi usa ancora l'app 1.3, che manda il questionario e riceve 10 idee. Dalla versione 1.4
-//   l'app le sceglie da sola, con lo stesso motore che si trova in src/.
+//   l'app le sceglie da sola, con lo stesso motore che si trova in src/
+//   porta chi apre i vecchi indirizzi al sito, che adesso sta su Firebase (cartella sito/ e firebase.json)
 
 import { createHash } from "node:crypto";
-import { fileURLToPath } from "node:url";
 import cors from "cors";
 import express from "express";
 import { suggestGifts } from "./src/lib/engine.js";
@@ -13,14 +12,10 @@ const PORT = process.env.PORT ?? 3000;
 // Render scrive qui il codice della modifica pubblicata: si confronta con quello su GitHub.
 const VERSION = (process.env.RENDER_GIT_COMMIT || "locale").slice(0, 7);
 const MAX_ROUNDS = 20;
+const SITE = "https://ideeregalo.web.app";
 
 const app = express();
 app.disable("x-powered-by");
-
-app.use(express.static(fileURLToPath(new URL("sito", import.meta.url)), { maxAge: "1h" }));
-// Indirizzi già comunicati a Google Play.
-app.get("/delete-account", (request, response) => response.redirect(301, "/elimina-account.html"));
-app.get("/privacy", (request, response) => response.redirect(301, "/privacy.html"));
 
 // L'app Android si presenta come https://localhost.
 app.use(cors({ origin: "https://localhost", maxAge: 86_400 }));
@@ -95,6 +90,11 @@ app.post("/generate-gifts", (request, response) => {
   }
   response.json({ gifts, fromCache: false });
 });
+
+// ── Vecchi indirizzi ─────────────────────────────────────────────────────────
+
+// Quello che nei link viene dopo il cancelletto (una lista, un sorteggio) il browser lo porta con sé da solo.
+app.get("*", (request, response) => response.redirect(301, SITE + request.originalUrl));
 
 // ── Errori ───────────────────────────────────────────────────────────────────
 

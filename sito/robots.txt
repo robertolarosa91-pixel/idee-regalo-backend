@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://idee-regalo-backend.onrender.com/sitemap.xml
+Sitemap: https://ideeregalo.web.app/sitemap.xml
